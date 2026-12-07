@@ -1,0 +1,21 @@
+You control a robot that unfolds a garment lying on a table. Each action is one lift-pull-place executed by one arm: the gripper grasps the cloth at a grasp point, lifts it, pulls it to a place point and releases it.
+
+Inputs in the current directory:
+- observation.png: the current RGB observation of the garment.
+- goal.png: the goal state, a coarsely unfolded garment with both sleeves extended outward and no substantial folds or self-occlusion. Minor wrinkles and positional offsets are acceptable.
+- skills/: the skill library. Each skills/<name>/SKILL.md says when to use the skill, how to act (as constructions on the image), and when to stop. The library may be empty.
+
+Pixel coordinates are (x, y) in observation.png, with the origin at the top-left corner, x to the right and y downwards. Grasp points must lie on the cloth. Place points must stay on the table, inside the image.
+
+Task. Look at observation.png and goal.png, and read every SKILL.md in skills/. Decide whether the current state matches the "When to use" conditions of a skill. If one matches, apply its "How to act" to this image: build the construction it describes from what you see and turn it into a grasp point and a place point. If none matches, or the library is empty, act on your own judgement. Propose three candidate actions, ranked from the one you expect to help most. For each, state the intention before acting: the effect you expect, written so that it can be checked against the next image, and name the skill it follows, or "none".
+
+Output only a JSON object in this format:
+{"state": "what you see: which parts are visible, which are folded or hidden, where",
+ "candidates": [
+   {"rank": 1, "grasp_px": [x, y], "place_px": [x, y], "lift_height": "low | medium | high",
+    "skill": "skill name or none",
+    "intention": "the effect you expect this action to have on the garment"},
+   ... (3 candidates, best first)
+ ],
+ "done": false}
+Set "done" to true and give no candidates if the garment already matches the goal.

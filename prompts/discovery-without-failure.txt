@@ -1,0 +1,17 @@
+You are given the interaction history of a robot unfolding a garment. Each interaction is one lift-pull-place action and is shown as a pair of observations, BEFORE and AFTER. Interactions are numbered in time order and grouped into episodes; within an episode the AFTER of one interaction is usually the BEFORE of the next.
+
+For every interaction you also receive the executed action (grasped part and drag direction) and the intention the agent recorded before executing it, i.e. the effect it expected.
+
+Goal state: the garment is coarsely unfolded, both sleeves extend outward, and the body has no substantial folds or self-occlusion; minor wrinkles and positional offsets are acceptable.
+
+Task: discover skills that help the robot unfold the garment. Follow the steps below.
+
+Step 1 (intention-outcome comparison). For every interaction, compare the recorded intention with what actually happened. List every change in the whole garment as (region, observable property, change), e.g. (left sleeve, exposure, increased), (far half of the body, fold, opened). Mark the changes that the intention did not anticipate, paying particular attention to regions other than the grasped one. Do this for successful and unsuccessful interactions alike, and note whether the garment state improved.
+
+Step 2 (effect collection). Take every unanticipated change from step 1 and keep, as a candidate, every effect that occurs in more than one interaction, together with the action that produced it.
+
+Step 3 (consolidation). Merge candidates that address the same difficulty and rest on the same manipulation principle into one skill, keeping the conditions under which each holds. Prefer fewer skills, each tied to a concrete garment configuration, over many generic ones.
+
+Step 4 (abstraction). Rewrite each skill in terms of garment structures that can be identified in any observation, such as the outline, fold edges, free edges and the spatial relations between garment regions, so that it applies to any part of the garment and to garments of other sizes and materials. Specify where to grasp and in which direction to pull relative to these structures, use the contrast between successful and unsuccessful actions in the same configuration, and explain the outcome by how the cloth layers move against the table and against each other. Merge skills that share the same procedure.
+
+Output each skill as a SKILL.md with a short description and the sections When to use, How to act, When to stop, and Evidence. The skills are read by the base agent, which sees only the current observation and the goal image, so describe everything through structures visible in the observation, without coordinates and without features specific to this garment.
