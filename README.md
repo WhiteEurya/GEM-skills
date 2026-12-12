@@ -1,13 +1,13 @@
-# GEM: Generalizable Skill Discovery
+# RoboGEM: Generalizable Skill Discovery for Robotic Cloth Manipulation Agents through Action–Effect Mining
 
-Companion materials for *Generalizable Skill Discovery through Action–Effect Mining for Agentic Robot Garment Manipulation*.
+Companion materials for *Generalizable Skill Discovery for Robotic Cloth Manipulation Agents through Action–Effect Mining*.
 
 [Project website](https://whiteeurya.github.io/GEM/)
 
 ## Contents
 
-- `prompts/discovery.txt`: full GEM skill-discovery prompt, including intention–outcome comparison, recurring-failure analysis, filtering, consolidation and abstraction.
-- `prompts/evaluation.txt`: base-agent / deployment prompt. Use the same prompt with an empty skill directory for the zero-shot baseline, or the frozen four-skill library for GEM.
+- `prompts/discovery.txt`: full RoboGEM skill-discovery prompt, including intention–outcome comparison, recurring-failure analysis, filtering, consolidation and abstraction.
+- `prompts/evaluation.txt`: base-agent / deployment prompt. Use the same prompt with an empty skill directory for the zero-shot baseline, or the frozen four-skill library for RoboGEM.
 - `prompts/discovery-without-*.txt`: two ablation prompts.
 - `skills/*/SKILL.md`: four skill specifications from the paper appendix.
 
