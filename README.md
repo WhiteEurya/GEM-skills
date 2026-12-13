@@ -11,6 +11,10 @@ Companion materials for *Generalizable Skill Discovery for Robotic Cloth Manipul
 - `prompts/discovery-without-*.txt`: two ablation prompts.
 - `skills/*/SKILL.md`: four skill specifications from the paper appendix.
 
+## Agent configuration
+
+Both the base agent (exploration and deployment) and the offline coding agent (skill discovery, including the ablation variants) use GPT-6 Astra with high reasoning effort. Their roles differ through their prompts and available inputs.
+
 ## Discover skills from interaction records
 
 Give a coding agent the discovery prompt and your own episode-ordered records: before/after images, executed grasp and pull, and the intention recorded **before** execution. Keep episode boundaries and record identifiers. The prompt asks the agent to compare intended and observed effects, collect recurring difficulties, retain relevant unexpected effects, and write reusable SKILL.md files with supporting evidence. Use only source-garment records for acquisition.
