@@ -4,7 +4,7 @@ Generalizable Skill Discovery for Robotic Cloth Manipulation Agents through Acti
 
 [Project website](https://whiteeurya.github.io/GEM/) · [Paper (PDF)](https://whiteeurya.github.io/GEM/public/papers/RoboGEM.pdf)
 
-This guide covers the prompts and skills of RoboGEM: discovering skills from recorded garment-unfolding interactions, and merging the results into one library. The prompt with which the robot uses the library is given in Appendix B.1 of the paper. The repository contains prompts and skill files only, no robot code.
+This guide covers the prompts and skills of RoboGEM: discovering skills from recorded garment-unfolding interactions, merging the results into one library, and using the library when the robot plans an action. The repository contains prompts and skill files only, no robot code.
 
 Each action uses one gripper: it grasps visible fabric, lifts it, pulls it, places it and releases it.
 
@@ -30,7 +30,16 @@ Put the three skill folders under `libraries/1/skills/`, `libraries/2/skills/` a
 
 Keep the final library fixed during evaluation.
 
-## 4. Inspect the outputs
+## 4. Plan actions with the skills
+
+[`prompts/evaluation.txt`](prompts/evaluation.txt) is the prompt of the planning agent that operates the robot. It is not tied to these skills: it works with any library of SKILL.md files.
+
+1. Concatenate the SKILL.md files in [`skills/`](skills/), one after another.
+2. Replace the placeholder `{{SKILL_LIBRARY}}` at the end of `evaluation.txt` with this text.
+3. At every step, give the agent the prompt with two images: first the current observation of the garment, then a goal image showing the garment unfolded, in the same view.
+4. The agent returns a decision (ACTION, DONE or ABSTAIN), the selected skill (or `None` for a direct grasp-and-pull), and an action given as grasp location, motion and release location on visible garment structures. Your robot interface converts this into one grasp-and-pull and captures the next observation.
+
+## 5. Inspect the outputs
 
 | Step | Output | Content |
 | --- | --- | --- |
@@ -40,6 +49,9 @@ Keep the final library fixed during evaluation.
 | Discovery | `candidates.json` | the kept and discarded effects, with their record numbers |
 | Discovery, merge | `skills/<number>_<name>/SKILL.md` | one file per skill |
 | Merge | `groups.json` | which skills of the three libraries were merged into one |
+| Evaluation | the agent's answer | decision, skill, observation, action and expected effect |
+
+DONE is the planner's completion decision. Check the saved observations when assessing physical success.
 
 ## Skills
 
@@ -60,6 +72,7 @@ Each SKILL.md has the sections *When to use*, *How to act*, *When to stop* and *
 | --- | --- |
 | Skill discovery, run three times | [`prompts/discovery.txt`](prompts/discovery.txt) |
 | Merging the three libraries | [`prompts/merge.txt`](prompts/merge.txt) |
+| Action planning with the skill library | [`prompts/evaluation.txt`](prompts/evaluation.txt) |
 | Final skill library | [`skills/<name>/SKILL.md`](skills/) |
 
 The discovery and merge prompts each contain the full prompt, including the file instructions at the end.
