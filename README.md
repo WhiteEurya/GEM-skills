@@ -1,14 +1,69 @@
+<div align="center">
+
 # RoboGEM
 
-Generalizable Skill Discovery for Robotic Cloth Manipulation Agents through Action–Effect Mining
+### Generalizable Skill Discovery for Robotic Cloth Manipulation Agents through Action–Effect Mining
 
-[Project website](https://whiteeurya.github.io/GEM/) · [Paper (PDF)](https://whiteeurya.github.io/GEM/public/papers/RoboGEM.pdf)
+Jieao Shi<sup>1,\*</sup> · Yudi Lin<sup>2,\*</sup> · Chongkai Gao<sup>1,\*</sup> · Yoonchang Sung<sup>2,†</sup> · Lin Shao<sup>1,†</sup>
 
-This guide covers the prompts and skills of RoboGEM: discovering skills from recorded garment-unfolding interactions, merging the results into one library, and using the library when the robot plans an action. The repository contains prompts and skill files only, no robot code.
+<sup>1</sup>National University of Singapore · <sup>2</sup>Nanyang Technological University
 
-Each action uses one gripper: it grasps visible fabric, lifts it, pulls it, places it and releases it.
+<sup>\*</sup>Equal contribution · <sup>†</sup>Corresponding author
 
-## 1. Prepare the interaction history
+[![Project Page](https://img.shields.io/badge/Project-Page-4c1d95?style=for-the-badge)](https://whiteeurya.github.io/GEM/)
+[![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b?style=for-the-badge)](https://whiteeurya.github.io/GEM/public/papers/RoboGEM.pdf)
+[![Video](https://img.shields.io/badge/Video-Watch-0f766e?style=for-the-badge)](https://whiteeurya.github.io/GEM/)
+
+<img src="assets/teaser.webp" width="560" alt="A surprising interaction becomes a skill, and the skill transfers to unseen garments">
+
+</div>
+
+## Overview
+
+Vision-language agents reach strong zero-shot performance on semantically grounded manipulation, but struggle with real-world garment unfolding, where self-occlusion and deformable dynamics make the effect of an action hard to predict. **RoboGEM** discovers reusable manipulation skills from an agent's own zero-shot unfolding experience. It finds interactions whose observed outcome differs from the intention the agent recorded before acting, keeps those that resolve configurations where the agent repeatedly gets stuck, and consolidates them into observation-conditioned `SKILL.md` files.
+
+With the skill library acquired on a single source T-shirt and then frozen, RoboGEM reaches **93.3%** unfolding success on seven unseen T-shirts, compared with **52.4%** for the zero-shot base agent.
+
+This repository releases the prompts and the discovered skills. It contains no robot code.
+
+## Results
+
+Seven unseen T-shirts (G1–G7) of different sizes, colours and fabrics; 10 automatic and 5 manual resets per garment, 105 episodes in total.
+
+| Method | Automatic reset | Manual reset | Overall |
+| :-- | :--: | :--: | :--: |
+| Zero-shot base agent | 45/70 (64.3%) | 10/35 (28.6%) | 55/105 (52.4%) |
+| **RoboGEM** | **68/70 (97.1%)** | **30/35 (85.7%)** | **98/105 (93.3%)** |
+
+## Method
+
+<p align="center">
+  <img src="assets/method_overview.webp" width="100%" alt="RoboGEM framework: autonomous exploration, failure library, surprising interactions, verify and filter, skill consolidation">
+</p>
+
+1. **Autonomous exploration.** The base agent unfolds the source garment, proposes ranked candidate actions and records the intended effect of each action before executing it.
+2. **Failure library.** Configurations where the agent repeatedly gets stuck are collected as discovery targets.
+3. **Surprising interactions.** Effects that the recorded intention did not anticipate are mined from the interaction history.
+4. **Verify and filter.** An effect is kept only if producing it on purpose would resolve a class in the failure library.
+5. **Skill consolidation.** Kept effects are written as skills with the sections *When to use*, *How to act*, *When to stop* and *Evidence*, in terms of garment structures visible in any observation.
+
+## Repository Structure
+
+```
+prompts/
+  discovery.txt     skill discovery from the interaction history, run three times
+  merge.txt         merging the three libraries into one
+  evaluation.txt    the agent that operates the robot with the skill library
+skills/
+  <name>/SKILL.md   the discovered skills
+assets/             figures
+```
+
+The discovery and merge prompts each contain the full prompt, including the file instructions at the end.
+
+## Usage
+
+### 1. Prepare the interaction history
 
 Collect the interactions of the robot on the source garment in one folder, in the layout that the file instructions at the end of [`prompts/discovery.txt`](prompts/discovery.txt) expect:
 
@@ -16,7 +71,7 @@ Collect the interactions of the robot on the source garment in one folder, in th
 - `sheets/*.jpg`: the BEFORE and AFTER photos of every interaction, each labelled with its interaction number `#N`;
 - `index.json`: how the data is laid out, and the list of episodes.
 
-## 2. Discover skills
+### 2. Discover skills
 
 Give a coding agent that can read and write files in this folder the prompt [`prompts/discovery.txt`](prompts/discovery.txt). It compares each recorded intention with the outcome, builds a library of the configurations where the robot gets stuck, keeps the unexpected effects that resolve them, and writes them as skills.
 
@@ -24,13 +79,13 @@ Run discovery three times, each in its own copy of the folder, with prompt and d
 
 The prompts name no target skill, garment part or pull direction. The only domain fact they give is that the gripper reliably holds only the topmost layer at the grasp point.
 
-## 3. Merge the libraries
+### 3. Merge the libraries
 
 Put the three skill folders under `libraries/1/skills/`, `libraries/2/skills/` and `libraries/3/skills/` next to the same interaction history, and give the agent [`prompts/merge.txt`](prompts/merge.txt). It aligns skills by configuration, grasp point, direction and effect, checks them against the interaction records, and writes the final library to `skills/`.
 
 Keep the final library fixed during evaluation.
 
-## 4. Evaluate with the skills
+### 4. Evaluate with the skills
 
 [`prompts/evaluation.txt`](prompts/evaluation.txt) is the prompt of the agent that operates the robot during evaluation, with the acquired library. It is not tied to these skills: it works with any library of SKILL.md files. The interaction history of step 1 is collected with the same agent and an empty library, as described in Appendix B.1 of the paper.
 
@@ -39,7 +94,7 @@ Keep the final library fixed during evaluation.
 3. At every step, give the agent the prompt with two images: first the current observation of the garment, then a goal image showing the garment unfolded, in the same view.
 4. The agent returns a decision (ACTION, DONE or ABSTAIN), the selected skill (or `None` for a direct action), the observation, the action and its intention. The action is one lift-pull-place: a grasp point and a place point in pixels and a lifting height. Your robot interface executes it with one arm and captures the next observation.
 
-## 5. Inspect the outputs
+### 5. Inspect the outputs
 
 | Step | Output | Content |
 | --- | --- | --- |
@@ -53,7 +108,7 @@ Keep the final library fixed during evaluation.
 
 DONE is the planner's completion decision. Check the saved observations when assessing physical success.
 
-## Skills
+## Discovered Skills
 
 The final library in [`skills/`](skills/):
 
@@ -65,17 +120,6 @@ The final library in [`skills/`](skills/):
 | [`extend_crumpled_sleeve`](skills/extend_crumpled_sleeve/SKILL.md) | a sleeve beside the body is bunched or shortened | grasp the cuff and pull outward along the sleeve axis, only to full length |
 
 Each SKILL.md has the sections *When to use*, *How to act*, *When to stop* and *Evidence*. Numbers in *Evidence* are interaction numbers in the history.
-
-## File overview
-
-| Component | File |
-| --- | --- |
-| Skill discovery, run three times | [`prompts/discovery.txt`](prompts/discovery.txt) |
-| Merging the three libraries | [`prompts/merge.txt`](prompts/merge.txt) |
-| Evaluation with the skill library | [`prompts/evaluation.txt`](prompts/evaluation.txt) |
-| Final skill library | [`skills/<name>/SKILL.md`](skills/) |
-
-The discovery and merge prompts each contain the full prompt, including the file instructions at the end.
 
 ## Citation
 
