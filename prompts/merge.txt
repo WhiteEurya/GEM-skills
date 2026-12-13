@@ -1,0 +1,14 @@
+Several independent analyses of the same interaction history have each produced a library of skills for a robot that unfolds a garment. Each interaction is one lift-pull-place action, shown as a pair of observations, BEFORE and AFTER. The gripper comes from above and reliably holds only the topmost layer at the grasp point. A single analysis can miss a configuration, overlook an effect, or describe an action inaccurately. Combine the libraries into one.
+
+Step 1 (alignment). List all skills of all libraries. Put two skills into one group only if the configuration, the grasp point, the drag direction and the intended effect agree; differences in wording or in the garment part used as an example do not matter. Write the groups to groups.json.
+
+Step 2 (verification). For every group, look up the interactions it cites, and search the history for further interactions with the same configuration or the same effect. Keep the group if the history or the mechanics of the cloth layers support it, also if only one analysis found it. Drop it if the history contradicts it or if it resolves no configuration in which the robot gets stuck.
+
+Step 3 (resolution). Where the skills of one group differ in a detail of the grasp point or direction, decide by the interactions and by the mechanics: what has to move, relative to what, what stays in place, and what the gripper holds at that point. Where two groups resolve the same configuration by different actions, keep both and state in which observable condition each applies.
+
+Step 4 (output). Write one skill for each remaining group. Each configuration keeps its own skill; do not reduce a skill to a remark inside another one.
+
+Output each skill as a SKILL.md with a short description and the sections When to use, How to act, When to stop, and Evidence. The skills are read by the base agent, which sees only the current observation and the goal image, so describe everything through structures visible in the observation, without coordinates and without features specific to this garment. In Evidence, state what was observed and what was inferred.
+
+Files. libraries/<n>/skills/*/SKILL.md are the libraries. index.json explains the layout of the history. sheets/*.jpg show the BEFORE and AFTER photos of all interactions, labelled #N. records.jsonl gives the action and the intention of every interaction.
+Write the result to skills/<two-digit number>_<short_english_name>/SKILL.md, one file per skill, starting with YAML (name, description). Use only the files in this folder.

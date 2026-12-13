@@ -1,27 +1,30 @@
-# Make space
+---
+name: move_back_to_center
+description: When a part that must extend outward lies at the table border, make room by grasping the garment on the far side and pulling it away from the border.
+---
 
-`move_back_to_center`  Use when one side of the garment touches or crosses the edge of the table or the image, and the part to be unfolded, a sleeve or the hem, lies on that side. Drag the whole garment back toward the centre before unfolding.
-
-## Target effect
-
-The whole garment lies inside the workspace with free space on every side, at least one sleeve length, so that the next unfolding pull has room.
+# Pull the garment off the border from the far side
 
 ## When to use
-
--  One side of the garment touches or crosses the table edge or the image border.
--  The part that still has to be unfolded, a sleeve or the hem, lies on that side, so pulling it outward would push it off the workspace.
+- A folded, hidden or bunched part lies next to the table border, and there is less free table beyond it than the part needs.
+- There is free table on the far side of the garment.
+- The far side is open and flat, so it can be pulled without unfolding first.
+- If the far side has no free table or is itself crumpled, this skill does not apply.
 
 ## How to act
+1. Draw a line from the blocked part through the garment, at right angles to the border.
+2. Find where this line leaves the garment on the far side. Grasp there on a side seam, or at the end of the far sleeve if this sleeve is already extended. Do not grasp inside the body.
+3. Pull along the line, away from the border, by the length that the blocked part needs plus a small margin.
 
--  Do not unfold yet. Grasp the shoulder or the hem on the side away from the table edge.
--  Drag the whole garment straight toward the centre of the table until there is free space of at least one sleeve length on every side. Grasp along a broad edge, such as the shoulder line or the hem, so that a single-point drag does not fold the other half over.
--  Once the garment is back in the centre, perform the unfolding action that was originally intended.
+Why: the whole garment has to move relative to the table. A pull from the far side keeps the cloth between gripper and border in tension, so it follows without folding. A grasp inside the body moves only the upper layer. A pull on the blocked part toward the border has no room.
 
 ## When to stop
-
--  Stop when the garment is entirely inside the image with free space to every edge.
--  Never keep pulling toward the table edge: on that side there is no room to unfold, and the cloth only piles up.
+- The free table beside the blocked part is at least as long as the part. Then extend it with the skill for its state.
+- A part hidden under the border side may come out during this pull. Look again before the next action.
+- If the body shears instead of following, stop and grasp a point closer to the line.
 
 ## Evidence
-
-Unfolding pulls on a part lying at the table edge piled the cloth up instead of spreading it, and garments that drifted to the edge during repeated pulls on one side stopped improving.
+- Observed: in 130 the far sleeve was pulled away from the border (0.13 of the image width). The garment edge moved away from the border, and a sleeve hidden on that side came out. In 34 a pull at one side moved the other end of the garment along.
+- Observed: actions at the blocked side did not solve the state. An outward pull had no room (87), and a pull along the border folded the shoulder over (89).
+- Observed risk: a pull near a hem corner turned and sheared the garment (104).
+- Inferred: the deliberate use, the line and the length. The agent in 130 intended only to extend the far sleeve.
