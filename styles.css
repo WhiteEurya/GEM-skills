@@ -163,9 +163,9 @@ html{scrollbar-gutter:stable}
 
 @media(prefers-reduced-motion:no-preference){
   .gem-arrival{
-    --name-start:1100ms;
-    --letter-step:90ms;
-    --letter-duration:450ms;
+    --name-start:900ms;
+    --letter-step:70ms;
+    --letter-duration:410ms;
     /* Give the complete wordmark a brief moment on its own. */
     --name-end:calc(var(--name-start) + var(--last-letter) * var(--letter-step) + var(--letter-duration));
     --paper-start:calc(var(--name-end) + 120ms);
