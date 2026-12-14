@@ -26,29 +26,26 @@
   <meta name="citation_pdf_url" content="https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.pdf">
   <title>SkillGEM: Agent Skill Discovery through Action–Effect Mining – A Case Study on Real-World Robot Garment Manipulation</title>
   <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=a7e419db56b8">
+  <link rel="stylesheet" href="styles.css?v=d960b3c5ec76">
   <link rel="stylesheet" href="framework-evidence.css?v=0af858be5c38">
   <link rel="stylesheet" href="method-modules.css?v=fa4fe154459a">
   <script>
-    // Reserve the opening before first paint; reveal the document if startup fails.
+    // Only links to the full animation reserve the screen before first paint.
     (() => {
+      if (!['#opening', '#gem-mining'].includes(location.hash)) return;
       const root = document.documentElement;
-      const landing = ['', '#top', '#gem-mining', '#opening'].includes(location.hash);
       const restored = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
-      let seen = false;
-      try { seen = localStorage.getItem('skillgem-opening-seen') === '1'; } catch (error) {}
-      if (seen && location.hash !== '#opening') return;
-      if (!landing || restored || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (restored || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       root.dataset.opening = 'pending';
       window.gemOpeningFallback = setTimeout(() => {
         if (root.dataset.opening === 'pending') delete root.dataset.opening;
       }, 4500);
     })();
   </script>
-  <script src="config.js?v=86090bcfbecf" defer></script>
+  <script src="config.js?v=ace9883db672" defer></script>
   <script src="framework-evidence.js?v=96ea4643d3c0" defer></script>
   <script src="skill-diagrams.js?v=6e709f19ec25" defer></script>
-  <script src="playback-controls.js?v=b7a86ccea02c" defer></script><script src="app.js?v=419f86dcf5ef" defer></script>
+  <script src="playback-controls.js?v=c8bcb861d36a" defer></script><script src="app.js?v=7bd71f5ae32b" defer></script>
   <script src="method-modules.js?v=3c91dfc61d65" defer></script>
 <link rel="stylesheet" href="playback-controls.css?v=991d52e1d023">
   <script defer src="results-chart.js?v=f79549718136"></script>
@@ -1774,7 +1771,10 @@
     <div class="header-inner">
       <div class="header-brand">
         <a class="brand" href="#top" aria-label="SkillGEM home"><span data-gem aria-hidden="true"></span>SkillGEM</a>
-        <button class="intro-replay" id="intro-replay" type="button" data-copy="opening.controls.replay" hidden>Replay intro</button>
+        <button class="intro-replay" id="intro-replay" type="button" aria-haspopup="dialog" aria-controls="opening" hidden>
+          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 7.9v8.2l6.5-4.1Z" fill="currentColor"/></svg>
+          <span data-copy="opening.controls.play">Watch intro</span>
+        </button>
       </div>
       <nav aria-label="Main navigation"><a href="#method">Method</a><a href="#method-transfer">Skills</a><a href="#experiments">Experiments</a></nav>
     </div>
@@ -1784,22 +1784,36 @@
     <section class="hero container" id="top" aria-labelledby="paper-title">
       <div class="hero-heading">
         <div class="hero-main">
-          <h1 id="paper-title" tabindex="-1"><span class="paper-brand"><span class="hero-gem" data-gem aria-hidden="true"></span><span class="paper-acronym" data-copy="paper.acronym">SkillGEM</span></span><span class="sr-only">: </span><span class="paper-title" data-copy="paper.title">Agent Skill Discovery through Action–Effect Mining<span class="paper-subtitle"> – A Case Study on Real-World Robot Garment Manipulation</span></span></h1>
+          <h1 id="paper-title" tabindex="-1"><span class="paper-brand"><span class="hero-gem" data-gem aria-hidden="true"></span><span class="paper-acronym" data-copy="paper.acronym">SkillGEM</span></span><span class="sr-only">: </span><span class="paper-title" data-copy="paper.title">Agent Skill Discovery through <span class="title-term">Action–Effect</span> Mining<span class="paper-subtitle"> – A Case Study on Real-World Robot Garment Manipulation</span></span></h1>
           <div class="hero-meta">
             <p class="hero-summary">From a robot’s attempts to unfold a <span>single T-shirt</span>, SkillGEM discovers <b>G</b>eneralizable skills through <span>action–<b>E</b>ffect <b>M</b>ining</span>.</p>
             <div class="author-block"><div class="authors" id="authors"><span class="author-entry">Jieao Shi<sup>1,*</sup></span>, <span class="author-entry">Yudi Lin<sup>2,*</sup></span>, <span class="author-entry">Chongkai Gao<sup>1,*</sup></span>, <span class="author-entry">Yoonchang Sung<sup>2,†</sup></span>, <span class="author-entry">Lin Shao<sup>1,†</sup></span></div><p class="affiliations" id="affiliations"><span class="affiliation-entry">¹ National University of Singapore</span> · <span class="affiliation-entry">² Nanyang Technological University</span></p><p class="author-notes">* Equal contribution · † Corresponding authors</p></div>
-            <div class="hero-resources" id="hero-resources" aria-label="Project resources"></div>
+            <div class="hero-resources" id="hero-resources" aria-label="Project resources">
+              <a class="resource-button" data-resource="paper" href="public/papers/SkillGEM.pdf"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5ZM12 2v5h4M8 11h5M8 14h5"/></svg>Paper</a>
+              <a class="resource-button" data-resource="code" href="https://github.com/WhiteEurya/SkillGEM"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m6 5-4 5 4 5m8-10 4 5-4 5M12 3 8 17"/></svg>Code</a>
+              <a class="resource-button" data-resource="arxiv" role="link" aria-disabled="true"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 2h7l4 4v12H5ZM12 2v5h4M8 11h5M8 14h5"/></svg>arXiv</a>
+            </div>
           </div>
         </div>
         <aside class="hero-evidence" aria-labelledby="hero-chart-title">
-          <div class="evidence-caption"><span class="evidence-symbol" data-gem aria-hidden="true"></span><h2 id="hero-chart-title" data-copy="copy.heroChartTitle"></h2></div>
-          <div class="hero-result"><strong id="hero-success-rate"></strong><span data-copy="copy.heroChartScope"></span></div>
-          <div class="hero-chart" id="hero-chart"></div>
+          <div class="evidence-caption"><span class="evidence-symbol" data-gem aria-hidden="true"></span><h2 id="hero-chart-title" data-copy="copy.heroChartTitle">Unseen-garment success</h2></div>
+          <div class="hero-result"><strong id="hero-success-rate">93.3%</strong><span data-copy="copy.heroChartScope">on seven unseen T-shirts</span></div>
+          <div class="hero-chart" id="hero-chart">
+            <div class="hero-bar" data-result="gem">
+              <div class="hero-bar-heading"><span>SkillGEM</span><strong>93.3%</strong></div>
+              <div class="hero-bar-track" aria-hidden="true"><span class="hero-bar-fill" style="width:93.3%"></span></div>
+            </div>
+            <div class="hero-bar baseline" data-result="base">
+              <div class="hero-bar-heading"><span>Base Agent</span><strong>52.4%</strong></div>
+              <div class="hero-bar-track" aria-hidden="true"><span class="hero-bar-fill" style="width:52.4%"></span></div>
+            </div>
+            <div class="chart-scale" aria-hidden="true"><span>0%</span><span>50%</span><span>100%</span></div>
+          </div>
           <a class="evidence-link" href="#experiments">Explore the experiments <span aria-hidden="true">↘</span></a>
         </aside>
       </div>
       <figure class="hero-demo" id="demo">
-        <div class="video-heading"><span><span class="status-dot" aria-hidden="true"></span><span data-copy="copy.heroCaption"></span></span><span data-copy="copy.heroDetail"></span></div>
+        <div class="video-heading"><span><span class="status-dot" aria-hidden="true"></span><span data-copy="copy.heroCaption">SkillGEM project demonstration</span></span><span data-copy="copy.heroDetail">2 min 22 sec</span></div>
         <div id="hero-media" class="video-frame"></div>
       </figure>
       <p class="insight" data-copy="copy.insight"></p>

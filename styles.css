@@ -180,8 +180,12 @@ html:not([data-opening]) .header-inner{transition:opacity .22s ease}
 
 .opening-progress{position:absolute;bottom:0;left:0;right:0;height:2px;background:#e7eff1}
 .opening-progress span{display:block;width:100%;height:100%;background:#008e98;transform:scaleX(0);transform-origin:left}
-.header-brand{display:flex;align-items:center;gap:5px}
-.intro-replay{border:0;background:transparent;color:#587482}
+/* Reserve the marks and play control while the document scripts load. */
+.hero-gem{aspect-ratio:120/112}
+.brand [data-gem]{width:30px;height:30px}
+.header-brand{display:flex;align-items:center;gap:12px;min-height:44px}
+.intro-replay{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;border:0;border-radius:8px;padding:0 9px;background:transparent;color:#506975;font-size:13px;font-weight:650;white-space:nowrap}
+.intro-replay svg{width:20px;height:20px;color:var(--teal)}
 .intro-replay:hover{color:#006f78;background:var(--soft-green)}
 .intro-replay[hidden]{display:none}
 #paper-title:focus{outline:none}
@@ -193,6 +197,8 @@ html:not([data-opening]) .header-inner{transition:opacity .22s ease}
   #opening-phase{font-size:18px}
   
   .header-brand{gap:0}
+  .brand [data-gem]{width:24px}
+  .intro-replay span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
 }
 @media(max-height:500px){
   .opening-stage{width:min(700px,75vw);top:46%}

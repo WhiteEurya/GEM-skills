@@ -4,12 +4,12 @@
     "sha256": "cfa9c7d3a9312167f493aefefcac9948440fd676bec7a22ed29ac90577ce63f8"
   },
   "app.js": {
-    "bytes": 66201,
-    "sha256": "419f86dcf5efa001fffa881a691eb725ebe13424a03f904d5b2970db890ba16e"
+    "bytes": 65116,
+    "sha256": "7bd71f5ae32bdcccbca2036788f66b4a23c41cc6172976d7442307c4db16aaa3"
   },
   "config.js": {
     "bytes": 29792,
-    "sha256": "86090bcfbecfe3728c7d1f26c8ac2da870b66bbd560c6703c5c390635cf0be46"
+    "sha256": "ace9883db67272b84288cc364bb585e7c0de65632ce1ec28983e13de8d4cd6f4"
   },
   "framework-evidence.css": {
     "bytes": 19351,
@@ -20,8 +20,8 @@
     "sha256": "96ea4643d3c03d2e38112bf8aca0f87d72c9e312bb2988104a68366c80526046"
   },
   "index.html": {
-    "bytes": 2502580,
-    "sha256": "7f7f7fa668e0c621888d128cf00449b32d4278a3275ba49565b2cbde0ca9a50e"
+    "bytes": 2504129,
+    "sha256": "971cbe7457fb93fe4a12230902ad52cd242f9d2350fc5c5027f9f11ea7e82fdf"
   },
   "media-manifest.json": {
     "bytes": 4903,
@@ -44,8 +44,8 @@
     "sha256": "991d52e1d023549dfca232706e60333e3690bff87ce09e5d78671fe1dfc4a9fe"
   },
   "playback-controls.js": {
-    "bytes": 1044,
-    "sha256": "b7a86ccea02ca845326d88b43bca10462785089de4a9a6fc77c70fd1ea0bab89"
+    "bytes": 1003,
+    "sha256": "c8bcb861d36aadf5d78c20e87b2191c1784fd7bee1c79610ddd42fa11e83d97e"
   },
   "public/favicon.svg": {
     "bytes": 1050,
@@ -456,7 +456,7 @@
     "sha256": "6e709f19ec258f94d7353646321626b556fc90891ae19ed985ac0b755ba5a99e"
   },
   "styles.css": {
-    "bytes": 316983,
-    "sha256": "a7e419db56b8f861923db8537b7b2a9390942a2715a55eaf2ea046066977d725"
+    "bytes": 317521,
+    "sha256": "d960b3c5ec767b4f21c5d8e99bbf5f90c23ca21a04ce61176f5f26ff16b3dfba"
   }
 }

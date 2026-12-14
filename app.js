@@ -5,9 +5,9 @@
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const motionAllowed = () => cfg.presentation?.animations !== false && !reducedMotion.matches;
   const openingEligible = () => cfg.opening?.enabled !== false && motionAllowed();
-  const openingAutoRequested = document.documentElement.dataset.opening === 'pending' && openingEligible() && cfg.opening?.autoplay !== false;
+  const fullIntroRequested = document.documentElement.dataset.opening === 'pending' && openingEligible();
   let openingActive = false;
-  if (!openingAutoRequested) { clearTimeout(window.gemOpeningFallback); delete document.documentElement.dataset.opening; }
+  if (!fullIntroRequested) { clearTimeout(window.gemOpeningFallback); delete document.documentElement.dataset.opening; }
   const runningAnimations = new Set();
   document.documentElement.dataset.motion = motionAllowed() ? 'on' : 'off';
   function motion(node, keyframes, options = {}) {
@@ -48,13 +48,29 @@
     }
     return svg;
   }
-  function assembleGem(svg, animate = motion) {
-    const offsets = [[-9, -8], [-3, -13], [3, -13], [9, -8], [0, -10], [-10, 6], [0, 12], [10, 6]];
-    svg?.querySelectorAll('.gem-facet').forEach((facet, i) => animate(facet,
-      [{ opacity: 0, transform: `translate(${offsets[i][0]}px, ${offsets[i][1]}px)` }, { opacity: 1, transform: 'none' }],
-      { duration: 620, delay: i * 45 }));
+  // Assemble the mark in place. The paper, chart and links stay readable throughout.
+  function assembleGem(svg) {
+    const offsets = [[-13,-4], [-7,-11], [7,-11], [13,-4], [0,-4], [-10,7], [0,13], [10,7]];
+    const sweep = [0, 1, 3, 4, 2, 0, 2, 4];
+    svg.querySelectorAll('.gem-facet').forEach((facet, i) => {
+      const [x, y] = offsets[i];
+      // After the facets join, a soft reflection travels from left to right.
+      motion(facet, [
+        { opacity: .35, transform: `translate(${x}px, ${y}px)`, easing: 'cubic-bezier(.32,0,.25,1)' },
+        { offset: .62, opacity: 1, transform: 'none' },
+        { offset: .68, opacity: 1, easing: 'ease-in-out' },
+        { offset: .81, opacity: .68, easing: 'ease-in-out' },
+        { opacity: 1, transform: 'none' }
+      ], { duration: 1000, delay: sweep[i] * 50, easing: 'linear' });
+    });
+    svg.querySelectorAll('.gem-outline, .cut-lines').forEach(line =>
+      motion(line, [{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: 510, easing: 'ease-in-out' }));
   }
   document.querySelectorAll('[data-gem]').forEach(node => node.append(gemMark()));
+  if (openingEligible() && cfg.opening.animateLogo && ['', '#top'].includes(location.hash) &&
+      performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
+    assembleGem($('.hero-gem .gem-mark'));
+  }
   document.querySelector('link[rel="icon"]').href = cfg.identity.gemAsset;
   function readPath(path) { return path.split('.').reduce((value, key) => value?.[key], cfg); }
   document.querySelectorAll('[data-copy]').forEach(node => { node.textContent = readPath(node.dataset.copy) ?? ''; });
@@ -89,54 +105,34 @@
 
 
   const resourceLabels = { paper: 'Paper', arxiv: 'arXiv', code: 'Code', supplementary: 'Supplementary' };
-  function resource(key, hero = false) {
-    const link = element('a', hero ? 'resource-button' : 'resource-item');
+  // Update the existing links in place so a reader tabbing through them keeps focus.
+  for (const [key, label] of Object.entries(resourceLabels)) {
     const url = cfg.paper.links[key];
-    if (url) { link.href = url; }
-    else { link.setAttribute('aria-disabled', 'true'); link.setAttribute('role', 'link'); link.title = `${resourceLabels[key]} link to be added with the public release`; }
-    if (hero) {
-      const icon = document.createElementNS('http://www.w3.org/2000/svg', 'svg');
-      icon.setAttribute('viewBox', '0 0 20 20'); icon.setAttribute('aria-hidden', 'true');
-      const path = document.createElementNS('http://www.w3.org/2000/svg', 'path');
-      path.setAttribute('d', key === 'code' ? 'm6 5-4 5 4 5m8-10 4 5-4 5M12 3 8 17' : 'M5 2h7l4 4v12H5ZM12 2v5h4M8 11h5M8 14h5');
-      icon.append(path); link.append(icon, document.createTextNode(resourceLabels[key]));
-    } else {
-      link.append(document.createTextNode(resourceLabels[key]), element('span', '', url ? 'Open resource ↗' : 'Coming soon'));
+    const item = element('a', 'resource-item', label);
+    item.append(element('span', '', url ? 'Open resource ↗' : 'Coming soon'));
+    $('#resource-list').append(item);
+    const button = $('#hero-resources [data-resource="' + key + '"]');
+    for (const link of [item, button]) {
+      if (!link) continue;
+      if (url) {
+        link.href = url;
+        link.removeAttribute('aria-disabled');
+        link.removeAttribute('role');
+      } else {
+        link.removeAttribute('href');
+        link.setAttribute('aria-disabled', 'true');
+        link.setAttribute('role', 'link');
+        link.title = label + ' link to be added with the public release';
+      }
     }
-    return link;
   }
-  const heroResources = $('#hero-resources');
-  for (const key of ['paper', 'code', 'arxiv']) {
-    heroResources.append(resource(key, true));
-  }
-  Object.keys(resourceLabels).forEach(key => $('#resource-list').append(resource(key)));
 
-  // Both bars depict reported aggregate rates. Motion changes their presentation, never their values.
-  $('#hero-success-rate').textContent = `${cfg.results.gem.rate.toFixed(1)}%`;
-  for (const key of ['gem', 'base']) {
-    const result = cfg.results[key];
-    const row = element('div', `hero-bar ${key === 'base' ? 'baseline' : ''}`);
-    const heading = element('div', 'hero-bar-heading');
-    heading.append(element('span', '', key === 'gem' ? 'SkillGEM' : 'Base Agent'), element('strong', '', `${result.rate.toFixed(1)}%`));
-    const track = element('div', 'hero-bar-track'); track.setAttribute('aria-hidden', 'true');
-    const fill = element('span', 'hero-bar-fill'); fill.style.width = `${result.rate}%`;
-    track.append(fill); row.append(heading, track); $('#hero-chart').append(row);
-  }
-  const scale = element('div', 'chart-scale'); scale.setAttribute('aria-hidden', 'true');
-  ['0%', '50%', '100%'].forEach(value => scale.append(element('span', '', value)));
-  $('#hero-chart').append(scale);
-  onceVisible($('.hero-heading'), () => {
-    document.fonts.ready.then(() => {
-      if (openingAutoRequested || openingActive) return;
-      assembleGem($('.hero-gem .gem-mark'));
-      document.querySelectorAll('.logo-letter').forEach((letter, index) => motion(letter,
-        [{ opacity: 0 }, { opacity: 1 }],
-        { duration: 500, delay: 100 + index * 65 }));
-      motion($('.paper-title'), [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }], { duration: 550, delay: 140 });
-      motion($('.hero-evidence'), [{ opacity: 0 }, { opacity: 1 }], { duration: 500, delay: 150 });
-      document.querySelectorAll('.hero-bar-fill').forEach((fill, index) => motion(fill,
-        [{ transform: 'scaleX(0)' }, { transform: 'scaleX(1)' }], { duration: 950, delay: 250 + index * 120 }));
-    });
+  // Update the static first frame in place without changing its layout.
+  $('#hero-success-rate').textContent = cfg.results.gem.rate.toFixed(1) + '%';
+  document.querySelectorAll('#hero-chart [data-result]').forEach(row => {
+    const rate = cfg.results[row.dataset.result].rate;
+    row.querySelector('strong').textContent = rate.toFixed(1) + '%';
+    row.querySelector('.hero-bar-fill').style.width = rate + '%';
   });
 
   function showMediaError(container) {
@@ -172,7 +168,7 @@
     }
     return container;
   }
-  $('#hero-media').append(videoPlayer(cfg.media.hero, `${cfg.copy.heroCaption}. ${cfg.copy.heroDetail}`, { autoplay: cfg.media.hero.autoplay && !openingAutoRequested, preload: 'metadata' }));
+  $('#hero-media').append(videoPlayer(cfg.media.hero, `${cfg.copy.heroCaption}. ${cfg.copy.heroDetail}`, { autoplay: cfg.media.hero.autoplay && !fullIntroRequested, preload: 'metadata' }));
   reducedMotion.addEventListener('change', event => {
     document.documentElement.dataset.motion = motionAllowed() ? 'on' : 'off';
     if (event.matches) {
@@ -673,7 +669,6 @@
       backgroundNodes.forEach(node=>{ originalInert.set(node,node.inert); node.inert=true; });
       window.scrollTo({top:0,left:0,behavior:'instant'});
       document.documentElement.dataset.opening='active';
-      try { localStorage.setItem('skillgem-opening-seen','1'); } catch (error) {}
       opening.hidden=false; measureOpening(); renderOpening();
       $('#opening-skip').focus({preventScroll:true}); clearTimeout(window.gemOpeningFallback);
       if (document.hidden) { suspendedOpening=true; updateOpeningControls(); }
@@ -1024,10 +1019,10 @@
   window.addEventListener('resize', scheduleNavigation, { passive: true });
   new ResizeObserver(scheduleNavigation).observe(document.body);
   updateNavigation();
-  if (openingAutoRequested) {
+  if (fullIntroRequested) {
     Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 1200))]).then(() => {
       if (document.documentElement.dataset.opening !== 'pending') return;
-      if (!['', '#top', '#gem-mining', '#opening'].includes(location.hash)) { finishOpening({focus:false,autoplay:false}); return; }
+      if (!['#gem-mining', '#opening'].includes(location.hash)) { finishOpening({focus:false,autoplay:false}); return; }
       startOpening();
     });
   }

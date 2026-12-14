@@ -10,6 +10,6 @@ window.GEMControls = {
     button.innerHTML=`<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${paths[kind]||paths.play}"/></svg><span class="playback-label">${label}</span>`;
   },
   init(){
-    [['intro-replay','replay','Replay intro'],['opening-skip','skip','Skip intro'],['framework-restart','replay','Restart tour'],['framework-prev','previous','Previous framework step'],['framework-next','next','Next framework step'],['theater-reading-resume','play','Continue tour']].forEach(([id,kind,label])=>this.set(document.getElementById(id),kind,label));
+    [['opening-skip','skip','Skip intro'],['framework-restart','replay','Restart tour'],['framework-prev','previous','Previous framework step'],['framework-next','next','Next framework step'],['theater-reading-resume','play','Continue tour']].forEach(([id,kind,label])=>this.set(document.getElementById(id),kind,label));
   }
 };

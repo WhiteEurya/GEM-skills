@@ -434,7 +434,7 @@ window.GEM_CONFIG = {
   },
   "opening": {
     "enabled": true,
-    "autoplay": true,
+    "animateLogo": true,
     "duration": 4750,
     "phases": [
       "Mining experience",
@@ -446,7 +446,7 @@ window.GEM_CONFIG = {
       "pause": "Pause",
       "resume": "Resume",
       "skip": "Skip intro",
-      "replay": "Replay intro"
+      "play": "Watch intro"
     },
     "completeStatus": "Opening complete. SkillGEM paper title and project content are now available."
   },
