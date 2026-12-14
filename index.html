@@ -26,26 +26,13 @@
   <meta name="citation_pdf_url" content="https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.pdf">
   <title>SkillGEM: Agent Skill Discovery through Action–Effect Mining – A Case Study on Real-World Robot Garment Manipulation</title>
   <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=d960b3c5ec76">
+  <link rel="stylesheet" href="styles.css?v=e76dc0552f10">
   <link rel="stylesheet" href="framework-evidence.css?v=0af858be5c38">
   <link rel="stylesheet" href="method-modules.css?v=fa4fe154459a">
-  <script>
-    // Only links to the full animation reserve the screen before first paint.
-    (() => {
-      if (!['#opening', '#gem-mining'].includes(location.hash)) return;
-      const root = document.documentElement;
-      const restored = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
-      if (restored || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
-      root.dataset.opening = 'pending';
-      window.gemOpeningFallback = setTimeout(() => {
-        if (root.dataset.opening === 'pending') delete root.dataset.opening;
-      }, 4500);
-    })();
-  </script>
-  <script src="config.js?v=ace9883db672" defer></script>
+  <script src="config.js?v=86d5c23a5ae4" defer></script>
   <script src="framework-evidence.js?v=96ea4643d3c0" defer></script>
   <script src="skill-diagrams.js?v=6e709f19ec25" defer></script>
-  <script src="playback-controls.js?v=c8bcb861d36a" defer></script><script src="app.js?v=7bd71f5ae32b" defer></script>
+  <script src="playback-controls.js?v=cd5d7b3dcf43" defer></script><script src="app.js?v=e3fed9a7cb5e" defer></script>
   <script src="method-modules.js?v=3c91dfc61d65" defer></script>
 <link rel="stylesheet" href="playback-controls.css?v=991d52e1d023">
   <script defer src="results-chart.js?v=f79549718136"></script>
@@ -1725,56 +1712,11 @@
 </g><g data-connector="skill-output"><path fill="none" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(1.959229%, 58.81958%, 41.178894%)" stroke-opacity="1" stroke-miterlimit="4" d="M 1522.998553 748.001311 L 1537.998739 748.001311 " transform="matrix(0.748949, 0, 0, 0.748949, 1.050955, 0)" />
 <path fill-rule="nonzero" fill="rgb(1.959229%, 58.81958%, 41.178894%)" fill-opacity="1" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(1.959229%, 58.81958%, 41.178894%)" stroke-opacity="1" stroke-miterlimit="4" d="M 1559.00213 748.001311 L 1537.002552 763.997685 L 1537.002552 731.999721 Z M 1559.00213 748.001311 " transform="matrix(0.748949, 0, 0, 0.748949, 1.050955, 0)" />
 </g></svg></template>
-  <div class="opening" id="opening" hidden role="dialog" aria-modal="true" aria-labelledby="opening-title" data-state="idle">
-    <div class="opening-backdrop" id="opening-backdrop"></div>
-    <h2 id="opening-title" class="sr-only">SkillGEM opening animation</h2>
-    <div class="opening-stage" id="opening-stage"><svg class="opening-scene" id="gem-mining-scene" viewBox="0 0 760 350" role="img" aria-labelledby="mining-svg-title mining-svg-desc">
-            <title id="mining-svg-title">Mining a gemstone from experience</title>
-            <desc id="mining-svg-desc">A pickaxe opens a faceted rock. One jade gemstone springs out and moves into the SkillGEM mark beside the paper title. An opening illustration, not experimental footage.</desc>
-            <path d="M120 266 246 248 510 248 640 266 510 283 246 283Z" fill="#e5ecef" id="mining-ground"/>
-            <g id="mining-gems"></g>
-            <g id="mining-ore">
-              <g class="ore-piece"><path d="M179 194 215 132 292 94 304 173 249 218Z" fill="#8a9da8"/><path d="m215 132 77-38 12 79Z" fill="#afbec5"/></g>
-              <g class="ore-piece"><path d="M292 94 385 80 415 143 375 180 304 173Z" fill="#849aa6"/><path d="m292 94 93-14-38 64Z" fill="#b9c7cd"/></g>
-              <g class="ore-piece"><path d="M385 80 478 106 489 157 415 143Z" fill="#637f8e"/><path d="m385 80 93 26-63 37Z" fill="#9bb0ba"/></g>
-              <g class="ore-piece"><path d="M478 106 544 160 569 229 489 222 489 157Z" fill="#496575"/><path d="m478 106 66 54-55-3Z" fill="#7f98a5"/></g>
-              <g class="ore-piece"><path d="M179 194 249 218 304 173 337 234 288 263 198 248Z" fill="#627b89"/><path d="m179 194 70 24-51 30Z" fill="#405d6c"/></g>
-              <g class="ore-piece"><path d="M304 173 375 180 415 143 439 212 380 243 337 234Z" fill="#748e9c"/><path d="m304 173 71 7-38 54Z" fill="#91a6b0"/></g>
-              <g class="ore-piece"><path d="M415 143 489 157 489 222 439 249 380 243 439 212Z" fill="#405c6d"/><path d="m415 143 74 14-50 55Z" fill="#627e8e"/></g>
-              <g class="ore-piece"><path d="M198 248 288 263 337 234 380 243 439 249 489 222 569 229 515 257 355 274Z" fill="#334e5e"/><path d="m380 243 59 6 50-27 26 35Z" fill="#597582"/></g>
-            </g>
-            <g id="mining-veins" fill="none" stroke-linecap="round" stroke-linejoin="round">
-              <path d="m456 118-21 36-32 14-11 31-33 23-12 28" stroke="#b5f0dc" stroke-width="3"/>
-              <path d="m403 168-49-12-30 16m68 27 35 12 13 32" stroke="#d6f5e8" stroke-width="2"/>
-              <path d="m435 154 31 19 12 30m-119 19-41-8" stroke="#e3f4ee" stroke-width="1.5"/>
-            </g>
-            <g id="mining-debris"></g>
-            <g id="mining-impact" fill="none" stroke="#a7d8cc" stroke-width="2.5" stroke-linecap="round"><path d="m438 108-12-8m27 1 1-16m14 23 12-9m-40 29-17 4"/></g>
-            <g id="mining-pickaxe">
-              <path d="m518 89 80 117" stroke="#88643e" stroke-width="14" stroke-linecap="round"/>
-              <path d="m518 88 80 117" stroke="#c6a273" stroke-width="9" stroke-linecap="round"/>
-              <path d="m581 181 18 25" stroke="#4a626d" stroke-width="15" stroke-linecap="round"/>
-              <path d="M446 125Q468 77 523 72Q559 67 585 89L578 96Q539 85 516 95Q476 102 446 125Z" fill="#344e5d"/>
-              <path d="M446 125Q468 77 523 72Q559 67 585 89Q541 77 516 86Q475 93 446 125Z" fill="#9cb0bb"/>
-              <path d="m511 79 12-5 11 18-15 7Z" fill="#607c8d"/>
-            </g>
-          </svg></div>
-    <div class="opening-flight" id="opening-flight" aria-hidden="true"></div>
-    <div class="opening-controls"><button type="button" id="opening-toggle" aria-controls="opening-stage"><svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 3h3v10H4ZM9 3h3v10H9Z"/></svg><span>Pause</span></button><button type="button" id="opening-skip" data-copy="opening.controls.skip">Skip intro</button></div>
-    <div class="opening-caption" id="opening-caption"><p id="opening-phase" aria-hidden="true"></p></div>
-    <div class="opening-progress" aria-hidden="true"><span id="opening-progress"></span></div>
-    <span class="sr-only" id="opening-status" role="status"></span>
-  </div>
-
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
       <div class="header-brand">
         <a class="brand" href="#top" aria-label="SkillGEM home"><span data-gem aria-hidden="true"></span>SkillGEM</a>
-        <button class="intro-replay" id="intro-replay" type="button" aria-haspopup="dialog" aria-controls="opening" hidden>
-          <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9.5" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M10 7.9v8.2l6.5-4.1Z" fill="currentColor"/></svg>
-          <span data-copy="opening.controls.play">Watch intro</span>
-        </button>
       </div>
       <nav aria-label="Main navigation"><a href="#method">Method</a><a href="#method-transfer">Skills</a><a href="#experiments">Experiments</a></nav>
     </div>
@@ -1784,7 +1726,7 @@
     <section class="hero container" id="top" aria-labelledby="paper-title">
       <div class="hero-heading">
         <div class="hero-main">
-          <h1 id="paper-title" tabindex="-1"><span class="paper-brand"><span class="hero-gem" data-gem aria-hidden="true"></span><span class="paper-acronym" data-copy="paper.acronym">SkillGEM</span></span><span class="sr-only">: </span><span class="paper-title" data-copy="paper.title">Agent Skill Discovery through <span class="title-term">Action–Effect</span> Mining<span class="paper-subtitle"> – A Case Study on Real-World Robot Garment Manipulation</span></span></h1>
+          <h1 id="paper-title"><span class="paper-brand"><span class="hero-gem" aria-hidden="true"><svg class="gem-mark" viewBox="0 0 120 112" focusable="false"><use href="#gem-outline"/><use href="#gem"/></svg></span><span class="paper-acronym" data-copy="paper.acronym">SkillGEM</span></span><span class="sr-only">: </span><span class="paper-title" data-copy="paper.title">Agent Skill Discovery through <span class="title-term">Action–Effect</span> Mining<span class="paper-subtitle"> – A Case Study on Real-World Robot Garment Manipulation</span></span></h1>
           <div class="hero-meta">
             <p class="hero-summary">From a robot’s attempts to unfold a <span>single T-shirt</span>, SkillGEM discovers <b>G</b>eneralizable skills through <span>action–<b>E</b>ffect <b>M</b>ining</span>.</p>
             <div class="author-block"><div class="authors" id="authors"><span class="author-entry">Jieao Shi<sup>1,*</sup></span>, <span class="author-entry">Yudi Lin<sup>2,*</sup></span>, <span class="author-entry">Chongkai Gao<sup>1,*</sup></span>, <span class="author-entry">Yoonchang Sung<sup>2,†</sup></span>, <span class="author-entry">Lin Shao<sup>1,†</sup></span></div><p class="affiliations" id="affiliations"><span class="affiliation-entry">¹ National University of Singapore</span> · <span class="affiliation-entry">² Nanyang Technological University</span></p><p class="author-notes">* Equal contribution · † Corresponding authors</p></div>
@@ -1812,6 +1754,36 @@
           <a class="evidence-link" href="#experiments">Explore the experiments <span aria-hidden="true">↘</span></a>
         </aside>
       </div>
+      <script>
+        // Use the title's own gem so it can settle into place without a handoff.
+        (() => {
+          const root = document.documentElement;
+          if (!['', '#top'].includes(location.hash) || window.scrollY ||
+              performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ||
+              !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+
+          const gem = document.querySelector('.hero-gem');
+          const box = gem.getBoundingClientRect();
+          if (!box.width) return;
+          const x = (root.clientWidth - box.width) / 2 - box.left;
+          const y = (innerHeight - box.height) / 2 - box.top;
+          const size = Math.min(154, Math.max(108, Math.min(innerHeight, root.clientWidth) * .21));
+          gem.style.setProperty('--gem-start', `translate(${x}px,${y}px) scale(${size / box.width})`);
+
+          const events = new AbortController();
+          const finish = () => {
+            events.abort();
+            clearTimeout(timer);
+            root.classList.remove('gem-arrival');
+            gem.style.removeProperty('--gem-start');
+          };
+          const timer = setTimeout(finish, 1700);
+          for (const type of ['pointerdown','touchstart','wheel','scroll','keydown','focusin','resize','hashchange','pagehide']) {
+            window.addEventListener(type, finish, { passive: true, signal: events.signal });
+          }
+          root.classList.add('gem-arrival');
+        })();
+      </script>
       <figure class="hero-demo" id="demo">
         <div class="video-heading"><span><span class="status-dot" aria-hidden="true"></span><span data-copy="copy.heroCaption">SkillGEM project demonstration</span></span><span data-copy="copy.heroDetail">2 min 22 sec</span></div>
         <div id="hero-media" class="video-frame"></div>

@@ -4,10 +4,6 @@
   const $ = (selector, root = document) => root.querySelector(selector);
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
   const motionAllowed = () => cfg.presentation?.animations !== false && !reducedMotion.matches;
-  const openingEligible = () => cfg.opening?.enabled !== false && motionAllowed();
-  const fullIntroRequested = document.documentElement.dataset.opening === 'pending' && openingEligible();
-  let openingActive = false;
-  if (!fullIntroRequested) { clearTimeout(window.gemOpeningFallback); delete document.documentElement.dataset.opening; }
   const runningAnimations = new Set();
   document.documentElement.dataset.motion = motionAllowed() ? 'on' : 'off';
   function motion(node, keyframes, options = {}) {
@@ -48,29 +44,7 @@
     }
     return svg;
   }
-  // Assemble the mark in place. The paper, chart and links stay readable throughout.
-  function assembleGem(svg) {
-    const offsets = [[-13,-4], [-7,-11], [7,-11], [13,-4], [0,-4], [-10,7], [0,13], [10,7]];
-    const sweep = [0, 1, 3, 4, 2, 0, 2, 4];
-    svg.querySelectorAll('.gem-facet').forEach((facet, i) => {
-      const [x, y] = offsets[i];
-      // After the facets join, a soft reflection travels from left to right.
-      motion(facet, [
-        { opacity: .35, transform: `translate(${x}px, ${y}px)`, easing: 'cubic-bezier(.32,0,.25,1)' },
-        { offset: .62, opacity: 1, transform: 'none' },
-        { offset: .68, opacity: 1, easing: 'ease-in-out' },
-        { offset: .81, opacity: .68, easing: 'ease-in-out' },
-        { opacity: 1, transform: 'none' }
-      ], { duration: 1000, delay: sweep[i] * 50, easing: 'linear' });
-    });
-    svg.querySelectorAll('.gem-outline, .cut-lines').forEach(line =>
-      motion(line, [{ opacity: 0 }, { opacity: 1 }], { duration: 320, delay: 510, easing: 'ease-in-out' }));
-  }
   document.querySelectorAll('[data-gem]').forEach(node => node.append(gemMark()));
-  if (openingEligible() && cfg.opening.animateLogo && ['', '#top'].includes(location.hash) &&
-      performance.getEntriesByType('navigation')[0]?.type !== 'back_forward') {
-    assembleGem($('.hero-gem .gem-mark'));
-  }
   document.querySelector('link[rel="icon"]').href = cfg.identity.gemAsset;
   function readPath(path) { return path.split('.').reduce((value, key) => value?.[key], cfg); }
   document.querySelectorAll('[data-copy]').forEach(node => { node.textContent = readPath(node.dataset.copy) ?? ''; });
@@ -85,7 +59,6 @@
   document.querySelectorAll('[data-media]').forEach(node => { node.src = cfg.media[node.dataset.media]; });
   window.GEMControls.init();
   document.title = `${cfg.paper.acronym}: ${cfg.paper.title}`;
-  $('.paper-acronym').replaceChildren(...Array.from(cfg.paper.acronym, letter => element('span', 'logo-letter', letter)));
   $('#authors').replaceChildren();
   $('#affiliations').replaceChildren();
   $('#authors').classList.toggle('is-pending', cfg.paper.authorsPending);
@@ -168,7 +141,7 @@
     }
     return container;
   }
-  $('#hero-media').append(videoPlayer(cfg.media.hero, `${cfg.copy.heroCaption}. ${cfg.copy.heroDetail}`, { autoplay: cfg.media.hero.autoplay && !fullIntroRequested, preload: 'metadata' }));
+  $('#hero-media').append(videoPlayer(cfg.media.hero, `${cfg.copy.heroCaption}. ${cfg.copy.heroDetail}`, { autoplay: cfg.media.hero.autoplay, preload: 'metadata' }));
   reducedMotion.addEventListener('change', event => {
     document.documentElement.dataset.motion = motionAllowed() ? 'on' : 'off';
     if (event.matches) {
@@ -388,7 +361,7 @@
   }
   function maybeAutoplayFramework() {
     if ((!frameworkAutoplayPending && !frameworkAutoResume) || !frameworkVisible || !frameworkSvg || frameworkFailed || frameworkPlaying) return;
-    if (!motionAllowed() || document.hidden || openingActive || document.documentElement.hasAttribute('data-opening') || $('#figure-dialog').open) return;
+    if (!motionAllowed() || document.hidden || $('#figure-dialog').open) return;
     frameworkAutoplayPending = false; frameworkAutoResume = true;
     playFramework();
   }
@@ -475,239 +448,7 @@
     select: selectFrameworkStep
   };
   renderFrameworkStep();
-  // The opening illustration becomes the real hero mark and title; no duplicate title screen.
-  const opening = $('#opening');
-  const openingCfg = cfg.opening;
-  // All cues share one clock. Changing the configured duration scales them together.
-  const OPENING_MS = 4750;
-  const openingDuration = Math.max(4000, Number(openingCfg.duration) || OPENING_MS);
-  // Let the first strike rebound fully before winding up for the lighter tap.
-  const OPENING_HITS = [
-    { at: 820, up: 400, swing: 220, back: 240, peak: 42, low: -3, amp: 1 },
-    { at: 1570, up: 330, swing: 180, back: 200, peak: 30, low: 6, amp: .55 },
-  ];
-  // Time the reveal from the second impact so the flight keeps its own pace.
-  const FLIGHT_START = 1030, LANDING = FLIGHT_START + 980;
-  const openingScene = $('#gem-mining-scene');
-  const openingToggle = $('#opening-toggle');
-  const openingReplay = $('#intro-replay');
-  const openingFlight = $('#opening-flight');
-  const svgNode = (tag, attributes = {}) => {
-    const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
-    Object.entries(attributes).forEach(([key, value]) => node.setAttribute(key, value));
-    return node;
-  };
-  openingFlight.append(gemMark());
-  const openingGem = svgNode('g', { class: 'mined-gem' });
-  const minedGemMark = gemMark();
-  minedGemMark.setAttribute('x', '-60'); minedGemMark.setAttribute('y', '-56');
-  minedGemMark.setAttribute('width', '120'); minedGemMark.setAttribute('height', '112');
-  openingGem.append(minedGemMark); $('#mining-gems').append(openingGem);
-  const openingChips = Array.from({ length: 18 }, (_, i) => {
-    const chip = svgNode('path', { d: 'm-4-3 8 1-3 7Z', fill: ['#8da6b0','#b6c9ce','#5d7e8d'][i%3] });
-    $('#mining-debris').append(chip); return chip;
-  });
-  const orePieces = [...$('#mining-ore').children];
-  const pieceOffsets = [[-132,-28],[-82,-68],[65,-80],[145,-24],[-144,24],[-45,40],[96,35],[44,30]];
-  const clamp = value => Math.max(0, Math.min(1, value));
-  const progress = (time, start, end) => clamp((time-start)/(end-start));
-  const easeOut = value => 1-Math.pow(1-value,3);
-  const easeInOut = value => value*value*(3-2*value);
-  const mix = (from,to,t) => from+(to-from)*t;
-  const openingNodes = {
-    veins: $('#mining-veins'), veinPaths: [...$('#mining-veins').children], pick: $('#mining-pickaxe'),
-    impact: $('#mining-impact'), ground: $('#mining-ground'), backdrop: $('#opening-backdrop'),
-    stage: $('#opening-stage'), caption: $('#opening-caption'), phase: $('#opening-phase'),
-    status: $('#opening-status'), progress: $('#opening-progress'), heroGem: $('.hero-gem'),
-    title: $('.paper-title'), letters: [...document.querySelectorAll('.logo-letter')]
-  };
-  const revealNodes = [...document.querySelectorAll('.site-header,.hero-evidence,.hero-meta,.hero-demo,.hero>.insight,#abstract,#method,#experiments,#resources,body>.footer')];
-  const backgroundNodes = [...document.querySelectorAll('body>.site-header,body>main,body>.footer,body>.skip-link')];
-  const controlledNodes = [openingNodes.heroGem, openingNodes.title, ...openingNodes.letters, ...revealNodes];
-  const originalStyles = new Map();
-  const originalInert = new Map();
-  let openingElapsed = 0, openingLast = 0, openingFrame = 0, openingPlaying = false;
-  let openingPhase = -1, openingGeometry = null, suspendedOpening = false;
 
-  function measureOpening() {
-    if (!openingActive) return;
-    openingScene.setAttribute('viewBox', innerWidth <= 700 ? '100 0 560 350' : '0 0 760 350');
-    const matrix = openingScene.getScreenCTM();
-    if (!matrix) return;
-    const origin = new DOMPoint(320,84).matrixTransform(matrix);
-    const target = openingNodes.heroGem.getBoundingClientRect();
-    const width = Math.hypot(matrix.a,matrix.b)*120;
-    if (!width) return;
-    openingFlight.style.width = `${width}px`;
-    // A full desktop arc makes the much shorter phone flight rush upward.
-    const arc = Math.min(45, innerHeight*.06, Math.abs(target.left-origin.x)*.1);
-    openingGeometry = { x: origin.x, y: origin.y, scale: target.width/width, arc, target };
-  }
-  function updateOpeningControls() {
-    opening.dataset.state = openingActive ? openingPlaying ? 'playing' : 'paused' : 'complete';
-    window.GEMControls.set(openingToggle, openingPlaying ? 'pause' : 'play', openingPlaying ? 'Pause intro' : 'Resume intro');
-  }
-  function renderOpening() {
-    const elapsed = openingElapsed / openingDuration;
-    const t = openingElapsed * (OPENING_MS / openingDuration);
-    const sinceFirst = t - OPENING_HITS[0].at;
-    const sinceSecond = t - OPENING_HITS[1].at;
-    opening.dataset.elapsed = String(Math.round(openingElapsed));
-    const phase = sinceFirst<180 ? 0 : sinceSecond<550 ? 1 : sinceSecond<1250 ? 2 : 3;
-    if (phase !== openingPhase) {
-      openingPhase = phase; opening.dataset.phase = String(phase);
-      openingNodes.phase.textContent = openingCfg.phases[phase];
-      openingNodes.status.textContent = openingCfg.phases[phase];
-    }
-    const split = easeOut(progress(sinceSecond,80,690));
-    orePieces.forEach((node,i) => {
-      const [dx,dy] = pieceOffsets[i];
-      node.setAttribute('transform',`translate(${dx*split} ${dy*split+split*split*15}) rotate(${(i%2?-1:1)*split*10} 375 180)`);
-      node.style.opacity = String(1-progress(sinceSecond,250,780));
-    });
-    openingNodes.veins.style.opacity = String(progress(sinceFirst,0,50)*(1-progress(sinceSecond,30,330)));
-    openingNodes.veinPaths.forEach((node,i) => {
-      node.style.strokeDasharray = '250'; node.style.strokeDashoffset = String(250*(1-progress(sinceFirst,i*120,220+i*130)));
-    });
-    let angle = 18, impact = 0;
-    for (const hit of OPENING_HITS) {
-      const d=t-hit.at, start=-(hit.up+hit.swing);
-      if (d>=start && d<-hit.swing) angle=mix(18,hit.peak,easeInOut((d-start)/hit.up));
-      else if (d>=-hit.swing && d<0) angle=mix(hit.peak,hit.low,Math.pow((d+hit.swing)/hit.swing,2));
-      else if (d>=0 && d<hit.back) angle=mix(hit.low,18,easeOut(d/hit.back));
-      if (d>=0 && d<200) impact=Math.max(impact,hit.amp*(1-d/200));
-    }
-    const toolExit=easeInOut(progress(sinceSecond,110,390));
-    openingNodes.pick.setAttribute('transform',`translate(${toolExit*55} ${-toolExit*55}) rotate(${angle+toolExit*20} 574 155)`);
-    openingNodes.pick.style.opacity=String(1-toolExit); openingNodes.impact.style.opacity=String(impact);
-    openingChips.forEach((chip,i) => {
-      const {at:hit,amp}=OPENING_HITS[Math.min(OPENING_HITS.length-1, Math.floor(i/9))], flight=progress(t,hit,hit+600), direction=(i%6-2.5)*32*amp;
-      chip.setAttribute('transform',`translate(${452+direction*flight} ${123-85*amp*Math.sin(flight*Math.PI)+flight*54}) rotate(${flight*(i%2?-190:190)})`);
-      chip.style.opacity=String(t>=hit && flight<1 ? (1-flight)*.95 : 0);
-    });
-    // Match position and velocity at the crest and at the handoff to the flying gem.
-    const rise = easeInOut(progress(sinceSecond,200,600));
-    const settle = easeInOut(progress(sinceSecond,600,FLIGHT_START));
-    const gemY = sinceSecond < 600 ? mix(200,84,rise) : mix(84,140,settle);
-    const pop = easeInOut(progress(sinceSecond,200,850));
-    const gemScale = mix(.55,1,easeInOut(progress(sinceSecond,200,700)));
-    openingGem.setAttribute('transform',`translate(380 ${gemY}) scale(${gemScale}) rotate(${-9*Math.sin(pop*Math.PI)})`);
-    openingGem.style.opacity=String(sinceSecond<FLIGHT_START ? progress(sinceSecond,80,250) : 0);
-    openingNodes.ground.style.opacity=String(1-progress(sinceSecond,250,FLIGHT_START));
-    openingNodes.stage.style.opacity=String(progress(t,0,250)*(1-progress(sinceSecond,FLIGHT_START,1270)));
-    openingNodes.caption.style.opacity=String(1-progress(sinceSecond,770,FLIGHT_START));
-    openingNodes.backdrop.style.opacity=String(1-easeInOut(progress(sinceSecond,FLIGHT_START,1830)));
-    if (openingGeometry) {
-      const {x,y,scale,arc,target}=openingGeometry;
-      const travel=easeInOut(progress(sinceSecond,FLIGHT_START,LANDING));
-      const left=mix(x,target.left,travel);
-      const top=mix(y,target.top,travel)-Math.sin(travel*Math.PI)*arc;
-      openingFlight.style.transform=`translate3d(${left}px,${top}px,0) scale(${mix(1,scale,travel)})`;
-      openingFlight.style.opacity=String(sinceSecond>=FLIGHT_START && sinceSecond<LANDING ? 1 : 0);
-    }
-    openingNodes.heroGem.style.opacity=String(sinceSecond>=LANDING ? 1 : 0);
-    const sinceLanding = sinceSecond - LANDING;
-    openingNodes.letters.forEach((node,i) => {
-      const reveal=easeOut(progress(sinceLanding,40+i*90,490+i*90));
-      node.style.opacity=String(reveal); node.style.transform=`translateX(${(1-reveal)*-12}px)`;
-    });
-    const titleReveal=easeOut(progress(sinceLanding,340,940));
-    openingNodes.title.style.opacity=String(titleReveal); openingNodes.title.style.transform=`translateY(${(1-titleReveal)*10}px)`;
-    const contentReveal=easeInOut(progress(sinceSecond,1220,LANDING));
-    revealNodes.forEach(node => { node.style.opacity=String(contentReveal); node.style.transform=`translateY(${(1-contentReveal)*12}px)`; });
-    openingNodes.progress.style.transform=`scaleX(${elapsed})`;
-  }
-  function maybePlayHero() {
-    const video=$('#hero-media video');
-    if (!video || !cfg.media.hero.autoplay || !motionAllowed() || navigator.connection?.saveData || document.hidden) return;
-    const rect=video.getBoundingClientRect();
-    if (rect.bottom>0 && rect.top<innerHeight) { video.autoplay=true; video.play().catch(()=>{}); }
-  }
-  function finishOpening({ focus=true, autoplay=true }={}) {
-    const wasActive=openingActive;
-    openingActive=false; openingPlaying=false; suspendedOpening=false;
-    cancelAnimationFrame(openingFrame); openingFrame=0; clearTimeout(window.gemOpeningFallback);
-    opening.hidden=true;
-    delete document.documentElement.dataset.opening;
-    originalStyles.forEach((style,node) => { if (style===null) node.removeAttribute('style'); else node.setAttribute('style',style); });
-    originalStyles.clear();
-    originalInert.forEach((inert,node) => node.inert=inert); originalInert.clear();
-    updateOpeningControls();
-    openingReplay.hidden=!openingEligible();
-    if (wasActive && focus) $('#paper-title').focus({preventScroll:true});
-    if (wasActive && autoplay) maybePlayHero();
-    maybeAutoplayFramework();
-  }
-  function pauseOpening() {
-    if (!openingActive || !openingPlaying) return;
-    openingPlaying=false; cancelAnimationFrame(openingFrame); openingFrame=0; updateOpeningControls();
-  }
-  function tickOpening(now) {
-    if (!openingActive || !openingPlaying) return;
-    try {
-      openingElapsed=Math.min(openingDuration,openingElapsed+Math.min(100,Math.max(0,now-openingLast)));
-      openingLast=now; renderOpening();
-      if (openingElapsed>=openingDuration) { finishOpening(); return; }
-      openingFrame=requestAnimationFrame(tickOpening);
-    } catch (error) { finishOpening(); console.warn('Opening illustration ended early.',error); }
-  }
-  function resumeOpening() {
-    if (!openingActive || document.hidden || !openingEligible()) return;
-    openingPlaying=true; openingLast=performance.now(); updateOpeningControls();
-    openingFrame=requestAnimationFrame(tickOpening);
-  }
-  function startOpening() {
-    if (!openingEligible() || openingActive) return;
-    try {
-      openingActive=true; openingElapsed=0; openingPhase=-1;
-      pauseFramework();
-      document.querySelectorAll('video').forEach(video=>video.pause());
-      controlledNodes.forEach(node => {
-        node.getAnimations({subtree:true}).forEach(animation=>animation.cancel());
-        originalStyles.set(node,node.getAttribute('style'));
-      });
-      backgroundNodes.forEach(node=>{ originalInert.set(node,node.inert); node.inert=true; });
-      window.scrollTo({top:0,left:0,behavior:'instant'});
-      document.documentElement.dataset.opening='active';
-      opening.hidden=false; measureOpening(); renderOpening();
-      $('#opening-skip').focus({preventScroll:true}); clearTimeout(window.gemOpeningFallback);
-      if (document.hidden) { suspendedOpening=true; updateOpeningControls(); }
-      else resumeOpening();
-    } catch (error) { finishOpening(); console.warn('Opening illustration unavailable.',error); }
-  }
-  openingToggle.addEventListener('click',()=>{
-    suspendedOpening=false;
-    if (openingPlaying) pauseOpening(); else resumeOpening();
-  });
-  $('#opening-skip').addEventListener('click',()=>finishOpening());
-  openingReplay.addEventListener('click',startOpening);
-  opening.addEventListener('keydown',event=>{
-    if (event.key==='Escape') { event.preventDefault(); finishOpening(); }
-    if (event.key==='Tab') {
-      const first=openingToggle,last=$('#opening-skip');
-      if (event.shiftKey && document.activeElement===first) { event.preventDefault(); last.focus(); }
-      else if (!event.shiftKey && document.activeElement===last) { event.preventDefault(); first.focus(); }
-    }
-  });
-  window.addEventListener('resize',()=>{ if (openingActive) { measureOpening(); renderOpening(); } });
-  document.fonts.ready.then(()=>{ if (openingActive) { measureOpening(); renderOpening(); } });
-  document.addEventListener('visibilitychange',()=>{
-    if (document.hidden) { suspendedOpening=openingPlaying; pauseOpening(); }
-    else if (suspendedOpening) { suspendedOpening=false; resumeOpening(); }
-  });
-  window.addEventListener('hashchange',()=>{
-    if (!openingActive) return;
-    finishOpening({focus:false,autoplay:false});
-    const target=document.getElementById(location.hash.slice(1));
-    if (target) requestAnimationFrame(()=>target.scrollIntoView({behavior:'instant'}));
-  });
-  window.addEventListener('pagehide',()=>finishOpening({focus:false,autoplay:false}));
-  window.addEventListener('error',()=>{ if (openingActive) finishOpening({focus:false,autoplay:false}); });
-  reducedMotion.addEventListener('change',()=>{
-    if (!openingEligible()) finishOpening({autoplay:false});
-    openingReplay.hidden=!openingEligible();
-  });
-  openingReplay.hidden=!openingEligible();
   for (const key of ['gem', 'base']) {
     const result = cfg.results[key];
     const metric = element('div', `metric ${key === 'base' ? 'baseline' : ''}`);
@@ -1019,12 +760,4 @@
   window.addEventListener('resize', scheduleNavigation, { passive: true });
   new ResizeObserver(scheduleNavigation).observe(document.body);
   updateNavigation();
-  if (fullIntroRequested) {
-    Promise.race([document.fonts.ready, new Promise(resolve => setTimeout(resolve, 1200))]).then(() => {
-      if (document.documentElement.dataset.opening !== 'pending') return;
-      if (!['#gem-mining', '#opening'].includes(location.hash)) { finishOpening({focus:false,autoplay:false}); return; }
-      startOpening();
-    });
-  }
-
 })();

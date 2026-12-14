@@ -432,24 +432,6 @@ window.GEM_CONFIG = {
       "rate": 52.4
     }
   },
-  "opening": {
-    "enabled": true,
-    "animateLogo": true,
-    "duration": 4750,
-    "phases": [
-      "Mining experience",
-      "Uncovering unexpected effects",
-      "Discovering reusable skills",
-      "SkillGEM"
-    ],
-    "controls": {
-      "pause": "Pause",
-      "resume": "Resume",
-      "skip": "Skip intro",
-      "play": "Watch intro"
-    },
-    "completeStatus": "Opening complete. SkillGEM paper title and project content are now available."
-  },
   "methodDetails": {
     "title": "Inside the method",
     "chapters": [

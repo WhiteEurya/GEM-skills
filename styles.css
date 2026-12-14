@@ -16,8 +16,7 @@
 .reading-progress{height:2px;position:absolute;bottom:-1px;left:0;right:0;pointer-events:none}.reading-progress span{display:block;width:100%;height:100%;background:var(--teal);transform:scaleX(0);transform-origin:left}
 .hero{padding-top:46px;padding-bottom:52px}
 .hero-heading{display:grid;grid-template-columns:minmax(0,1.4fr) minmax(0,1fr);gap:70px;align-items:center;max-width:none;margin:0;text-align:left}
-.paper-brand{display:flex;align-items:center;gap:19px;margin-bottom:23px}.paper-acronym{display:flex;font:800 84px/1.18 var(--display);letter-spacing:-.045em;gap:1px;margin:0;width:max-content}.hero-gem{display:block;width:108px;flex-shrink:0}
-.logo-letter{display:inline-block;color:var(--ink)}
+.paper-brand{display:flex;align-items:center;gap:19px;margin-bottom:23px}.paper-acronym{display:flex;font:800 84px/1.18 var(--display);letter-spacing:calc(-.045em + 1px);margin:0;width:max-content}.hero-gem{display:block;width:108px;flex-shrink:0}
 .paper-title{display:block;font-size:34px;font-weight:800;line-height:1.19;letter-spacing:-.038em;text-wrap:balance}
 .hero-meta{display:grid;gap:18px;margin-top:22px}
 .hero-summary{font-size:clamp(14px,1.2vw,16px);font-weight:550;line-height:1.5;color:#344c59;text-wrap:balance}
@@ -154,58 +153,67 @@ html[data-motion=off]{scroll-behavior:auto}html[data-motion=off] *,html[data-mot
   .skill-filter>.gem-mark{width:15px;height:15px}
 }
 
-/* The opening gem lands on the actual hero mark; the document remains in place. */
+/* The page keeps its natural layout while the title mark moves into place. */
 html{scrollbar-gutter:stable}
-html[data-opening]{overflow:hidden;scroll-behavior:auto}
-html[data-opening=pending] .site-header,html[data-opening=pending] main,html[data-opening=pending] body>.footer{visibility:hidden}
-/* Let the intro controls release their space before the navigation fades in. */
-html[data-opening] .header-inner{opacity:0}
-html:not([data-opening]) .header-inner{transition:opacity .22s ease}
-.opening{position:fixed;inset:0;z-index:40;isolation:isolate;overflow:hidden;overscroll-behavior:contain}
-.opening[hidden]{display:none}
-.opening-backdrop{position:absolute;inset:0;background:#fff;z-index:-1}
-.opening-stage{position:absolute;left:50%;top:46%;width:min(1040px,94vw);transform:translate(-50%,-50%)}
-.opening-scene{display:block;width:100%;height:auto;overflow:visible}
-.opening-scene .gem-mark{width:120px;height:112px}
-#mining-veins,#mining-impact,.mined-gem,#mining-debris>path{opacity:0}
-.opening-flight{position:absolute;top:0;left:0;width:120px;opacity:0;transform-origin:0 0;pointer-events:none}
-.opening-flight .gem-mark{width:100%;height:auto}
-.opening-controls{position:absolute;top:max(24px,env(safe-area-inset-top));right:max(32px,env(safe-area-inset-right));display:flex;gap:24px;align-items:center}
-.opening-controls button{min-height:44px;border:0;background:transparent;color:#566d78;padding:8px 4px;font-size:13px}
-#opening-toggle{display:flex;align-items:center;gap:7px;min-width:85px}
-#opening-toggle svg{width:12px;height:12px;fill:currentColor}
-#opening-skip{text-decoration:underline;text-underline-offset:5px;font-weight:650}
-.opening-caption{position:absolute;top:72%;left:20px;right:20px;text-align:center;pointer-events:none}
-#opening-phase{font-size:20px;font-weight:650;letter-spacing:-.02em;color:#244653}
-
-.opening-progress{position:absolute;bottom:0;left:0;right:0;height:2px;background:#e7eff1}
-.opening-progress span{display:block;width:100%;height:100%;background:#008e98;transform:scaleX(0);transform-origin:left}
-/* Reserve the marks and play control while the document scripts load. */
-.hero-gem{aspect-ratio:120/112}
+.hero-gem{position:relative;aspect-ratio:120/112}
 .brand [data-gem]{width:30px;height:30px}
-.header-brand{display:flex;align-items:center;gap:12px;min-height:44px}
-.intro-replay{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-width:44px;min-height:44px;border:0;border-radius:8px;padding:0 9px;background:transparent;color:#506975;font-size:13px;font-weight:650;white-space:nowrap}
-.intro-replay svg{width:20px;height:20px;color:var(--teal)}
-.intro-replay:hover{color:#006f78;background:var(--soft-green)}
-.intro-replay[hidden]{display:none}
-#paper-title:focus{outline:none}
-@media(max-width:700px){
-  .opening-stage{width:calc(100vw - 10px);top:44%}
-  .opening-controls{top:max(14px,env(safe-area-inset-top));right:max(20px,env(safe-area-inset-right));gap:18px}
-  .opening-controls button{font-size:12px}
-  .opening-caption{top:69%}
-  #opening-phase{font-size:18px}
-  
-  .header-brand{gap:0}
-  .brand [data-gem]{width:24px}
-  .intro-replay span{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+.header-brand{display:flex;align-items:center;min-height:44px}
+@media(max-width:700px){.brand [data-gem]{width:24px}}
+
+@media(prefers-reduced-motion:no-preference){
+  html.gem-arrival:not([data-motion=off]) .hero-gem{
+    z-index:1;pointer-events:none;
+    animation:gem-land 870ms cubic-bezier(.33,0,.67,1) 350ms backwards;
+  }
+  .gem-arrival .hero-gem::before,.gem-arrival .hero-gem::after{
+    content:"";position:absolute;pointer-events:none;opacity:0;
+  }
+  /* Clip the single reflection to the five edges of the SVG. */
+  .gem-arrival .hero-gem::before{
+    inset:0;z-index:1;
+    clip-path:polygon(21.667% 10.714%,78.333% 10.714%,93.333% 35.714%,50% 92.857%,6.667% 35.714%);
+    background:linear-gradient(113deg,transparent 35%,#ffffff32 43%,#ffffffc9 50%,#ffffff32 56%,transparent 64%) 100% 50% / 225% 100% no-repeat;
+    animation:gem-glint 400ms linear 60ms;
+  }
+  .gem-arrival .hero-gem::after{
+    z-index:2;left:68.33%;top:35.71%;width:28%;aspect-ratio:1;background:white;
+    clip-path:polygon(50% 0,57% 40%,100% 50%,57% 57%,50% 100%,42% 57%,0 50%,42% 42%);
+    animation:gem-spark 280ms ease-in-out 172ms;
+  }
+  .gem-arrival .paper-acronym{
+    mask-image:linear-gradient(to right,black 33.4%,transparent 66.6%);
+    mask-size:300% 100%;
+    animation:gem-name 400ms ease-out 1080ms backwards;
+  }
+  .gem-arrival .paper-title{animation:gem-title 390ms ease-out 1120ms backwards}
+  .gem-arrival :is(.site-header,.hero-meta,.hero-evidence,.hero-demo,.hero>.insight,main>section:not(#top),body>.footer){
+    animation:gem-content 380ms ease-out 1160ms backwards;
+  }
 }
-@media(max-height:500px){
-  .opening-stage{width:min(700px,75vw);top:46%}
-  .opening-caption{top:auto;bottom:25px}
-  #opening-phase{font-size:14px}
-  
-  .opening-controls{top:8px}
+@keyframes gem-glint{
+  0%{background-position:100% 50%;opacity:0}
+  20%,78%{opacity:1}
+  100%{background-position:0% 50%;opacity:0}
+}
+@keyframes gem-spark{
+  0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.2)}
+  50%{opacity:1;transform:translate(-50%,-50%) scale(1)}
+}
+@keyframes gem-land{
+  from{transform:var(--gem-start)}
+  to{transform:translate(0,0) scale(1)}
+}
+@keyframes gem-name{
+  from{opacity:0;mask-position:100% 0;transform:translateX(8px)}
+  to{opacity:1;mask-position:0 0;transform:none}
+}
+@keyframes gem-title{
+  from{opacity:0;transform:translateY(7px)}
+  to{opacity:1;transform:none}
+}
+@keyframes gem-content{
+  from{opacity:0;pointer-events:none}
+  to{opacity:1;pointer-events:auto}
 }
 
 /* A deeper reading of the original paper: Figures 4–5 and the skill definition. */
