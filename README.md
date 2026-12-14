@@ -10,7 +10,7 @@ Jieao Shi<sup>1,\*</sup> · Yudi Lin<sup>2,\*</sup> · Chongkai Gao<sup>1,\*</su
 
 <sup>1</sup>National University of Singapore · <sup>2</sup>Nanyang Technological University
 
-<sup>\*</sup>Equal contribution · <sup>†</sup>Corresponding author
+<sup>\*</sup>Equal contribution · <sup>†</sup>Corresponding authors
 
 [![Project Page](https://img.shields.io/badge/Project-Page-4c1d95?style=for-the-badge)](https://whiteeurya.github.io/SkillGEM/)
 [![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b?style=for-the-badge)](https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.pdf)
@@ -30,7 +30,7 @@ This repository releases the prompts and the discovered skills. It contains no r
 
 ## Results
 
-Seven unseen T-shirts (G1–G7) of different sizes, colours and fabrics; 10 automatic and 5 manual resets per garment, 105 episodes in total.
+We evaluate each method on seven unseen T-shirts (G1–G7) of different sizes, colours and fabrics. Each garment has 10 automatic and 5 manual reset episodes, for 105 episodes per method.
 
 | Method | Automatic reset | Manual reset | Overall |
 | :-- | :--: | :--: | :--: |
@@ -128,9 +128,10 @@ Each SKILL.md has the sections *When to use*, *How to act*, *When to stop* and *
 ## Citation
 
 ```bibtex
-@article{shi2026skillgem,
+@misc{shi2026skillgem,
   title  = {{SkillGEM}: Agent Skill Discovery through Action--Effect Mining -- A Case Study on Real-World Robot Garment Manipulation},
   author = {Shi, Jieao and Lin, Yudi and Gao, Chongkai and Sung, Yoonchang and Shao, Lin},
-  year   = {2026}
+  year   = {2026},
+  url    = {https://whiteeurya.github.io/SkillGEM/}
 }
 ```
