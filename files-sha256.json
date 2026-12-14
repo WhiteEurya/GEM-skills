@@ -1,7 +1,7 @@
 {
   "README.md": {
     "bytes": 1282,
-    "sha256": "61202652308f31f764678d5facaceb2deeeac52ada206f39050ff894abc9047c"
+    "sha256": "28abb92286a9f30e00e6ef97f591fc9947c4eb7fd2068e23cfbc0108dfc09332"
   },
   "app.js": {
     "bytes": 66312,
@@ -21,7 +21,7 @@
   },
   "index.html": {
     "bytes": 2501180,
-    "sha256": "2c3246f92463bc1cdb0595304295f2bc51ffef244f05b07f55036a7e5c873bfb"
+    "sha256": "b41a3b7ea837f05f98eb2c07bb41027605addcc957057d10acf28f92350163c2"
   },
   "media-manifest.json": {
     "bytes": 4903,
@@ -456,7 +456,7 @@
     "sha256": "6e709f19ec258f94d7353646321626b556fc90891ae19ed985ac0b755ba5a99e"
   },
   "styles.css": {
-    "bytes": 316790,
-    "sha256": "d890a798faa0cdb0052acd11614f65734696e975655c255db58fe5230fe365de"
+    "bytes": 316761,
+    "sha256": "e1fa89d9a4f4d8caf6303dee53c5504ce7cd113ec5bb84c7f08d6d754f6d54aa"
   }
 }
