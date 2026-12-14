@@ -1,0 +1,10 @@
+/* Keep icon targets usable on touchscreens and keep their labels available to AT. */
+button.playback-icon{display:inline-flex;align-items:center;justify-content:center;flex-shrink:0;gap:0;width:40px;height:40px;min-width:40px;min-height:40px;padding:9px;border-radius:8px;line-height:1;vertical-align:middle}
+button.playback-icon[hidden]{display:none!important}
+button.playback-icon svg{display:block;width:20px;height:20px;flex:none;overflow:visible;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+button.playback-icon svg path{fill:none;stroke:currentColor;stroke-width:1.8}
+button.playback-icon .playback-label{position:absolute!important;width:1px!important;height:1px!important;padding:0!important;margin:-1px!important;overflow:hidden!important;clip:rect(0,0,0,0)!important;white-space:nowrap!important;border:0!important}
+button.playback-icon:focus-visible{outline:3px solid #008e98;outline-offset:3px}
+button.playback-icon:disabled{cursor:default;opacity:.45}
+@media(pointer:coarse){button.playback-icon{width:44px;height:44px;min-width:44px;min-height:44px}}
+button.playback-icon::before{content:none}

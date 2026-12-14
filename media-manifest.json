@@ -1,0 +1,137 @@
+{
+  "edition": "supplement",
+  "garments": [
+    {
+      "id": "G1",
+      "file": "public/videos/G1_720p.mp4",
+      "width": 1280,
+      "height": 720,
+      "frame_rate": "30/1",
+      "duration_seconds": 194.133333
+    },
+    {
+      "id": "G2",
+      "file": "public/videos/G2_720p.mp4",
+      "width": 1280,
+      "height": 720,
+      "frame_rate": "30/1",
+      "duration_seconds": 86.066667
+    },
+    {
+      "id": "G3",
+      "file": "public/videos/G3_720p.mp4",
+      "width": 1280,
+      "height": 720,
+      "frame_rate": "30/1",
+      "duration_seconds": 290.6
+    },
+    {
+      "id": "G4",
+      "file": "public/videos/G4_720p.mp4",
+      "width": 1280,
+      "height": 720,
+      "frame_rate": "30/1",
+      "duration_seconds": 313.633333
+    },
+    {
+      "id": "G5",
+      "file": "public/videos/G5_720p.mp4",
+      "width": 1280,
+      "height": 720,
+      "frame_rate": "30/1",
+      "duration_seconds": 221.1
+    },
+    {
+      "id": "G6",
+      "file": "public/videos/G6_720p.mp4",
+      "width": 1280,
+      "height": 720,
+      "frame_rate": "30/1",
+      "duration_seconds": 189.866667
+    },
+    {
+      "id": "G7",
+      "file": "public/videos/G7_720p.mp4",
+      "width": 1280,
+      "height": 720,
+      "frame_rate": "30/1",
+      "duration_seconds": 197.533333
+    }
+  ],
+  "hero": {
+    "file": "public/videos/demo.mp4",
+    "width": 1920,
+    "height": 1080,
+    "frame_rate": "30/1",
+    "duration_seconds": 141.6,
+    "poster": "public/images/demo-poster.jpg",
+    "note": "SkillGEM promo video (English). Poster is a frame from this video."
+  },
+  "skills": [
+    {
+      "id": "slide_top_layer_off_fold",
+      "file": "public/videos/revised-skills/slide_top_layer_off_fold.mp4",
+      "width": 960,
+      "height": 540,
+      "frame_rate": "10/1",
+      "duration_seconds": 6.3,
+      "gif": "public/videos/revised-skills/slide_top_layer_off_fold.gif",
+      "poster": "public/images/revised-skills/slide_top_layer_off_fold.jpg",
+      "evidence_type": "Reviewed real-video illustration; not a new experimental result or a verified invocation of the revised SKILL.md.",
+      "observed_effect": "An opposite-side pull opens part of the concealed garment structure.",
+      "limitations": "The clip illustrates the opposite-side pull on one garment; the schematic shows the construction."
+    },
+    {
+      "id": "move_back_to_center",
+      "file": "public/videos/revised-skills/move_back_to_center.mp4",
+      "width": 960,
+      "height": 540,
+      "frame_rate": "10/1",
+      "duration_seconds": 7.1,
+      "gif": "public/videos/revised-skills/move_back_to_center.gif",
+      "poster": "public/images/revised-skills/move_back_to_center.jpg",
+      "evidence_type": "Reviewed real-video illustration; not a new experimental result or a verified invocation of the revised SKILL.md.",
+      "observed_effect": "The robot repositions the garment to make room for a previously infeasible unfolding action.",
+      "limitations": "The clip illustrates the operation on one garment; the schematic shows the construction."
+    },
+    {
+      "id": "reflect_flap_across_fold",
+      "file": "public/videos/revised-skills/reflect_flap_across_fold.mp4",
+      "width": 1204,
+      "height": 720,
+      "frame_rate": "10/1",
+      "duration_seconds": 19.2,
+      "gif": "public/videos/revised-skills/reflect_flap_across_fold.gif",
+      "poster": "public/images/revised-skills/reflect_flap_across_fold.jpg",
+      "evidence_type": "Reviewed real-video illustration; not a new experimental result or a verified invocation of the revised SKILL.md.",
+      "observed_effect": "A triangular flap lying on the body is pulled from its lower free edge toward the upper left, opening the flap and revealing the print.",
+      "limitations": "The clip illustrates a local flap opening on one garment; the schematic shows the construction.",
+      "after": "public/images/revised-skills/reflect_flap_across_fold-after.jpg",
+      "garment": "G2",
+      "source_clip_range_seconds": [
+        22.4,
+        24.8
+      ],
+      "crop_xywh": [
+        260,
+        210,
+        820,
+        490
+      ]
+    },
+    {
+      "id": "extend_crumpled_sleeve",
+      "file": "public/videos/revised-skills/extend_crumpled_sleeve.mp4",
+      "width": 960,
+      "height": 540,
+      "frame_rate": "10/1",
+      "duration_seconds": 5.9,
+      "gif": "public/videos/revised-skills/extend_crumpled_sleeve.gif",
+      "poster": "public/images/revised-skills/extend_crumpled_sleeve.jpg",
+      "evidence_type": "Reviewed real-video illustration; not a new experimental result or a verified invocation of the revised SKILL.md.",
+      "observed_effect": "The cuff of a gathered sleeve is grasped and pulled outward while the body is already spread.",
+      "limitations": "The clip illustrates the operation on one garment; the schematic shows the construction."
+    }
+  ],
+  "missing_media": []
+}

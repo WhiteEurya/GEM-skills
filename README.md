@@ -1,0 +1,23 @@
+# SkillGEM project page
+
+This `gh-pages` branch serves the project page for **SkillGEM: Agent Skill Discovery through Action–Effect Mining – A Case Study on Real-World Robot Garment Manipulation**.
+
+Jieao Shi<sup>1,\*</sup>, Yudi Lin<sup>2,\*</sup>, Chongkai Gao<sup>1,\*</sup>, Yoonchang Sung<sup>2,†</sup>, Lin Shao<sup>1,†</sup>
+
+<sup>1</sup>National University of Singapore, <sup>2</sup>Nanyang Technological University. <sup>\*</sup>Equal contribution, <sup>†</sup>Corresponding author.
+
+- Project page: https://whiteeurya.github.io/SkillGEM/
+- Paper: https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.pdf
+- Prompts and skills: https://github.com/WhiteEurya/SkillGEM
+
+## Contents
+
+| Path | Content |
+| --- | --- |
+| `index.html`, `styles.css`, `app.js` | page layout and interactions |
+| `config.js` | page text, results, skill descriptions and media paths |
+| `public/videos/` | overview video, real-robot runs on G1–G7 and skill clips |
+| `public/images/` | figures, posters and garment photos |
+| `public/papers/SkillGEM.pdf` | the paper |
+
+The page is static. Open `index.html` in a browser to view it locally.
