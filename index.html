@@ -26,13 +26,13 @@
   <meta name="citation_pdf_url" content="https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.pdf">
   <title>SkillGEM: Agent Skill Discovery through Action–Effect Mining – A Case Study on Real-World Robot Garment Manipulation</title>
   <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=e76dc0552f10">
+  <link rel="stylesheet" href="styles.css?v=a6acdddeef85">
   <link rel="stylesheet" href="framework-evidence.css?v=0af858be5c38">
   <link rel="stylesheet" href="method-modules.css?v=fa4fe154459a">
   <script src="config.js?v=86d5c23a5ae4" defer></script>
   <script src="framework-evidence.js?v=96ea4643d3c0" defer></script>
   <script src="skill-diagrams.js?v=6e709f19ec25" defer></script>
-  <script src="playback-controls.js?v=cd5d7b3dcf43" defer></script><script src="app.js?v=e3fed9a7cb5e" defer></script>
+  <script src="playback-controls.js?v=cd5d7b3dcf43" defer></script><script src="app.js?v=dfd2b45f3bf7" defer></script>
   <script src="method-modules.js?v=3c91dfc61d65" defer></script>
 <link rel="stylesheet" href="playback-controls.css?v=991d52e1d023">
   <script defer src="results-chart.js?v=f79549718136"></script>
@@ -1755,32 +1755,41 @@
         </aside>
       </div>
       <script>
-        // Use the title's own gem so it can settle into place without a handoff.
+        // The gem stays in its final position. Only the lettering and page fade in.
         (() => {
           const root = document.documentElement;
+          const motion = matchMedia('(prefers-reduced-motion: no-preference)');
           if (!['', '#top'].includes(location.hash) || window.scrollY ||
               performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ||
-              !matchMedia('(prefers-reduced-motion: no-preference)').matches) return;
+              !motion.matches) return;
 
-          const gem = document.querySelector('.hero-gem');
-          const box = gem.getBoundingClientRect();
-          if (!box.width) return;
-          const x = (root.clientWidth - box.width) / 2 - box.left;
-          const y = (innerHeight - box.height) / 2 - box.top;
-          const size = Math.min(154, Math.max(108, Math.min(innerHeight, root.clientWidth) * .21));
-          gem.style.setProperty('--gem-start', `translate(${x}px,${y}px) scale(${size / box.width})`);
-
+          const heading = document.getElementById('paper-title');
+          const word = heading.querySelector('.paper-acronym');
+          const name = word.textContent;
           const events = new AbortController();
           const finish = () => {
             events.abort();
             clearTimeout(timer);
             root.classList.remove('gem-arrival');
-            gem.style.removeProperty('--gem-start');
+            if (word.childElementCount) word.textContent = name;
+            heading.removeAttribute('aria-label');
           };
-          const timer = setTimeout(finish, 1700);
+          const timer = setTimeout(finish, 3000);
+          motion.addEventListener('change', finish, { signal: events.signal });
+          document.querySelector('.hero-meta').addEventListener('animationend', event => {
+            if (event.animationName === 'gem-content') finish();
+          }, { signal: events.signal });
           for (const type of ['pointerdown','touchstart','wheel','scroll','keydown','focusin','resize','hashchange','pagehide']) {
             window.addEventListener(type, finish, { passive: true, signal: events.signal });
           }
+          // Screen readers should hear the whole title while individual letters animate.
+          heading.setAttribute('aria-label', heading.textContent);
+          word.replaceChildren(...Array.from(name, (letter, index) => {
+            const span = document.createElement('span');
+            span.textContent = letter;
+            span.style.setProperty('--letter', index);
+            return span;
+          }));
           root.classList.add('gem-arrival');
         })();
       </script>

@@ -153,17 +153,18 @@ html[data-motion=off]{scroll-behavior:auto}html[data-motion=off] *,html[data-mot
   .skill-filter>.gem-mark{width:15px;height:15px}
 }
 
-/* The page keeps its natural layout while the title mark moves into place. */
+/* Reserve the title and navigation marks from the first frame. */
 html{scrollbar-gutter:stable}
 .hero-gem{position:relative;aspect-ratio:120/112}
+.paper-acronym{font-kerning:none}
 .brand [data-gem]{width:30px;height:30px}
 .header-brand{display:flex;align-items:center;min-height:44px}
 @media(max-width:700px){.brand [data-gem]{width:24px}}
 
 @media(prefers-reduced-motion:no-preference){
-  html.gem-arrival:not([data-motion=off]) .hero-gem{
-    z-index:1;pointer-events:none;
-    animation:gem-land 870ms cubic-bezier(.33,0,.67,1) 350ms backwards;
+  .gem-arrival{
+    --name-start:1100ms;
+    --title-easing:cubic-bezier(.33333,1,.66667,1);
   }
   .gem-arrival .hero-gem::before,.gem-arrival .hero-gem::after{
     content:"";position:absolute;pointer-events:none;opacity:0;
@@ -173,21 +174,21 @@ html{scrollbar-gutter:stable}
     inset:0;z-index:1;
     clip-path:polygon(21.667% 10.714%,78.333% 10.714%,93.333% 35.714%,50% 92.857%,6.667% 35.714%);
     background:linear-gradient(113deg,transparent 35%,#ffffff32 43%,#ffffffc9 50%,#ffffff32 56%,transparent 64%) 100% 50% / 225% 100% no-repeat;
-    animation:gem-glint 400ms linear 60ms;
+    animation:gem-glint 760ms linear 200ms;
   }
   .gem-arrival .hero-gem::after{
     z-index:2;left:68.33%;top:35.71%;width:28%;aspect-ratio:1;background:white;
     clip-path:polygon(50% 0,57% 40%,100% 50%,57% 57%,50% 100%,42% 57%,0 50%,42% 42%);
-    animation:gem-spark 280ms ease-in-out 172ms;
+    animation:gem-spark 460ms ease-in-out 450ms;
   }
-  .gem-arrival .paper-acronym{
-    mask-image:linear-gradient(to right,black 33.4%,transparent 66.6%);
-    mask-size:300% 100%;
-    animation:gem-name 400ms ease-out 1080ms backwards;
+  .gem-arrival .paper-acronym > span{
+    animation:gem-letter 450ms var(--title-easing) calc(var(--name-start) + var(--letter) * 90ms) backwards;
   }
-  .gem-arrival .paper-title{animation:gem-title 390ms ease-out 1120ms backwards}
+  .gem-arrival .paper-title{
+    animation:gem-title 600ms var(--title-easing) calc(var(--name-start) + 300ms) backwards;
+  }
   .gem-arrival :is(.site-header,.hero-meta,.hero-evidence,.hero-demo,.hero>.insight,main>section:not(#top),body>.footer){
-    animation:gem-content 380ms ease-out 1160ms backwards;
+    animation:gem-content 790ms cubic-bezier(.33333,0,.66667,1) calc(var(--name-start) + 500ms) backwards;
   }
 }
 @keyframes gem-glint{
@@ -199,16 +200,12 @@ html{scrollbar-gutter:stable}
   0%,100%{opacity:0;transform:translate(-50%,-50%) scale(.2)}
   50%{opacity:1;transform:translate(-50%,-50%) scale(1)}
 }
-@keyframes gem-land{
-  from{transform:var(--gem-start)}
-  to{transform:translate(0,0) scale(1)}
-}
-@keyframes gem-name{
-  from{opacity:0;mask-position:100% 0;transform:translateX(8px)}
-  to{opacity:1;mask-position:0 0;transform:none}
+@keyframes gem-letter{
+  from{opacity:0;transform:translateX(-.055em)}
+  to{opacity:1;transform:none}
 }
 @keyframes gem-title{
-  from{opacity:0;transform:translateY(7px)}
+  from{opacity:0;transform:translateY(10px)}
   to{opacity:1;transform:none}
 }
 @keyframes gem-content{

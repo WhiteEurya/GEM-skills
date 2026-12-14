@@ -47,7 +47,11 @@
   document.querySelectorAll('[data-gem]').forEach(node => node.append(gemMark()));
   document.querySelector('link[rel="icon"]').href = cfg.identity.gemAsset;
   function readPath(path) { return path.split('.').reduce((value, key) => value?.[key], cfg); }
-  document.querySelectorAll('[data-copy]').forEach(node => { node.textContent = readPath(node.dataset.copy) ?? ''; });
+  document.querySelectorAll('[data-copy]').forEach(node => {
+    const value = readPath(node.dataset.copy) ?? '';
+    // Preserve the in-progress wordmark when the page already has the configured text.
+    if (node.textContent !== value) node.textContent = value;
+  });
   const paperTitle = document.querySelector('[data-copy="paper.title"]');
   const [mainTitle, subtitle] = cfg.paper.title.split(' – ');
   if (paperTitle && subtitle) {
