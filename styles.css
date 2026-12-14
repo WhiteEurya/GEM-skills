@@ -164,6 +164,11 @@ html{scrollbar-gutter:stable}
 @media(prefers-reduced-motion:no-preference){
   .gem-arrival{
     --name-start:1100ms;
+    --letter-step:90ms;
+    --letter-duration:450ms;
+    /* Give the complete wordmark a brief moment on its own. */
+    --name-end:calc(var(--name-start) + var(--last-letter) * var(--letter-step) + var(--letter-duration));
+    --paper-start:calc(var(--name-end) + 120ms);
     --title-easing:cubic-bezier(.33333,1,.66667,1);
     --entry-rise:clamp(18px,2.2vw,26px);
   }
@@ -190,19 +195,20 @@ html{scrollbar-gutter:stable}
     animation:gem-word 760ms var(--title-easing) var(--name-start) backwards;
   }
   .gem-arrival .paper-acronym > span{
-    animation:gem-letter 450ms var(--title-easing) calc(var(--name-start) + var(--letter) * 90ms) backwards;
+    animation:gem-letter var(--letter-duration) var(--title-easing)
+              calc(var(--name-start) + var(--letter) * var(--letter-step)) backwards;
   }
   .gem-arrival .paper-title{
-    animation:gem-title 600ms var(--title-easing) calc(var(--name-start) + 300ms) backwards;
+    animation:gem-title 600ms var(--title-easing) var(--paper-start) backwards;
   }
-  /* Stagger the details, keeping the end of the sequence at 2.39 seconds. */
+  /* Stagger the details after the title starts and finish them together. */
   .gem-arrival .hero-meta{--rise:var(--entry-rise)}
   .gem-arrival .hero-evidence{--rise:var(--entry-rise);--stagger:100ms}
   .gem-arrival .site-header{--rise:-12px;--stagger:140ms}
   .gem-arrival .hero-demo{--rise:var(--entry-rise);--stagger:180ms}
   .gem-arrival :is(.site-header,.hero-meta,.hero-evidence,.hero-demo,.hero>.insight,main>section:not(#top),body>.footer){
     animation:gem-content calc(790ms - var(--stagger,0ms)) cubic-bezier(.33333,0,.66667,1)
-              calc(var(--name-start) + 500ms + var(--stagger,0ms)) backwards;
+              calc(var(--paper-start) + 200ms + var(--stagger,0ms)) backwards;
   }
 }
 @keyframes gem-appear{

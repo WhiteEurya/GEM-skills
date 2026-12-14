@@ -20,8 +20,8 @@
     "sha256": "96ea4643d3c03d2e38112bf8aca0f87d72c9e312bb2988104a68366c80526046"
   },
   "index.html": {
-    "bytes": 2501010,
-    "sha256": "3201c3cd43e58b095ae9659449b459c844360e8c00eb017799849cf8c6485d76"
+    "bytes": 2501145,
+    "sha256": "546d7bf1a271143b6f8b4d7193eef00f7f250006b060dfee92fb4739a6d1fe53"
   },
   "media-manifest.json": {
     "bytes": 4903,
@@ -456,7 +456,7 @@
     "sha256": "6e709f19ec258f94d7353646321626b556fc90891ae19ed985ac0b755ba5a99e"
   },
   "styles.css": {
-    "bytes": 317474,
-    "sha256": "7377e665a8ff56e93fd048f743fba701da2377d4c4d5d398ac63bc149738a003"
+    "bytes": 317779,
+    "sha256": "c726d0c0ed3f2e3931040c761627199f64d3f556d899dbbc55b217ab816b14d5"
   }
 }
