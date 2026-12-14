@@ -148,7 +148,7 @@ window.GEM_CONFIG = {
     ],
     "authorsPending": false,
     "links": {
-      "paper": "public/papers/SkillGEM.pdf",
+      "paper": "public/papers/SkillGEM.pdf?v=2236644d9749",
       "arxiv": null,
       "code": "https://github.com/WhiteEurya/SkillGEM",
       "supplementary": null
