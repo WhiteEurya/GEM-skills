@@ -148,17 +148,17 @@ window.GEM_CONFIG = {
     ],
     "authorsPending": false,
     "links": {
-      "paper": "public/papers/SkillGEM.pdf?v=534ba6c9835a",
+      "paper": "public/papers/SkillGEM.pdf?v=e64da40da3e8",
       "arxiv": null,
       "code": "https://github.com/WhiteEurya/SkillGEM",
       "supplementary": null
     },
     "abstract": "Recent advances in vision-language agents have enabled strong zero-shot performance on semantically grounded robot manipulation tasks, such as long-horizon pick-and-place tasks. However, their effectiveness remains limited in more complex tasks like real-world garment unfolding, where severe self-occlusion and complex deformable dynamics lead to inefficient exploration and low success rates. To address these challenges, we present SkillGEM, a framework for Generalizable Skill Discovery through Action–Effect Mining (GEM). It discovers and consolidates reusable manipulation skills from an agent’s own zero-shot garment unfolding experience. Our key insight is to identify transitions with discrepancies between the agent’s stated intentions and observed outcomes, then consolidate them into reusable observation-conditioned manipulation skills after assessing their capability to solve previously encountered challenging observations. Real-world garment unfolding experiments demonstrate that SkillGEM largely improves task success rates and expands the range of challenging configurations the agent can resolve. With the skill library frozen after acquisition on a single source T-shirt, SkillGEM achieves a 93.3% unfolding success rate on seven unseen T-shirts, compared with 52.4% for the zero-shot base agent.",
-    "bibtex": ""
+    "bibtex": "@misc{shi2026skillgem,\n  title  = {{SkillGEM}: Agent Skill Discovery through Action--Effect Mining -- A Case Study on Real-World Robot Garment Manipulation},\n  author = {Shi, Jieao and Lin, Yudi and Gao, Chongkai and Sung, Yoonchang and Shao, Lin},\n  year   = {2026},\n  url    = {https://whiteeurya.github.io/SkillGEM/}\n}"
   },
   "media": {
     "hero": {
-      "video": "public/videos/demo.mp4?v=d811079fdc28",
+      "video": "public/videos/demo.mp4?v=afb9863cf452",
       "poster": "public/images/demo-poster.jpg?v=81251c0913b6",
       "autoplay": true
     },

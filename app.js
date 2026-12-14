@@ -70,6 +70,8 @@
   window.GEMControls.init();
   document.title = `${cfg.paper.acronym}: ${cfg.paper.title}`;
   $('.paper-acronym').replaceChildren(...Array.from(cfg.paper.acronym, letter => element('span', 'logo-letter', letter)));
+  $('#authors').replaceChildren();
+  $('#affiliations').replaceChildren();
   $('#authors').classList.toggle('is-pending', cfg.paper.authorsPending);
   cfg.paper.authors.forEach((author, index) => {
     if (index) $('#authors').append(document.createTextNode(', '));
@@ -84,7 +86,6 @@
     if (index) $('#affiliations').append(document.createTextNode(' · '));
     $('#affiliations').append(element('span', 'affiliation-entry', affiliation));
   });
-  $('#affiliations').after(element('p', 'author-notes', '* Equal contribution · † Corresponding author'));
 
 
   const resourceLabels = { paper: 'Paper', arxiv: 'arXiv', code: 'Code', supplementary: 'Supplementary' };
@@ -1001,9 +1002,9 @@
     let copied = false;
     try { await navigator.clipboard.writeText(cfg.paper.bibtex); copied = true; }
     catch { const selection = window.getSelection(); const range = document.createRange(); range.selectNodeContents($('#bibtex-text')); selection.removeAllRanges(); selection.addRange(range); try { copied = document.execCommand('copy'); } catch {} }
-    $('#copy-status').textContent = copied ? 'Citation template copied.' : 'Citation selected. Use your device’s copy command.';
+    $('#copy-status').textContent = copied ? 'BibTeX copied.' : 'Citation selected. Use your device’s copy command.';
     $('#copy-citation').textContent = copied ? 'Copied' : 'Text selected';
-    setTimeout(() => { $('#copy-citation').textContent = 'Copy template'; }, 2200);
+    setTimeout(() => { $('#copy-citation').textContent = 'Copy BibTeX'; }, 2200);
   });
   const sections = ['method', 'method-transfer', 'experiments', 'resources'].map(id => document.getElementById(id));
   const navLinks = [...document.querySelectorAll('.header-inner nav a')];

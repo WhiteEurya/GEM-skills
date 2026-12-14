@@ -472,7 +472,7 @@ html[data-opening=pending] .site-header,html[data-opening=pending] main,html[dat
 
 /* In the footer, only list resources that have a URL. */
 .resource-list a[aria-disabled="true"]{display:none}
-.resources-layout{grid-template-columns:1fr}
+.resources-layout{align-items:start}
 
 .author-notes{font-size:13px;color:#596970;margin-top:8px}.results-bar-chart{margin:36px 0}.results-bar-chart figcaption{font-size:14px;color:#596970}
 

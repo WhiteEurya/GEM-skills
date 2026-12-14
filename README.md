@@ -6,7 +6,7 @@ From a robot’s attempts to unfold a single T-shirt, SkillGEM discovers **G**en
 
 Jieao Shi<sup>1,\*</sup>, Yudi Lin<sup>2,\*</sup>, Chongkai Gao<sup>1,\*</sup>, Yoonchang Sung<sup>2,†</sup>, Lin Shao<sup>1,†</sup>
 
-<sup>1</sup>National University of Singapore, <sup>2</sup>Nanyang Technological University. <sup>\*</sup>Equal contribution, <sup>†</sup>Corresponding author.
+<sup>1</sup>National University of Singapore, <sup>2</sup>Nanyang Technological University. <sup>\*</sup>Equal contribution, <sup>†</sup>Corresponding authors.
 
 - Project page: https://whiteeurya.github.io/SkillGEM/
 - Paper: https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.pdf
