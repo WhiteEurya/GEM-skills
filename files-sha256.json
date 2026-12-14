@@ -9,7 +9,7 @@
   },
   "config.js": {
     "bytes": 29466,
-    "sha256": "efac33c06a53e7b5608a6f70f8aa1d41c3c8b95fe330c20b4318df382a897751"
+    "sha256": "f4def3e5e25daabaff4727348822d7c628e1282c0d0819ea15100aef6e94033c"
   },
   "framework-evidence.css": {
     "bytes": 19351,
@@ -21,7 +21,7 @@
   },
   "index.html": {
     "bytes": 2501180,
-    "sha256": "32a4c7e36dce6c5d311c966183d8737e42a17b07a988f7e279bfaead51e3b4ac"
+    "sha256": "2c3246f92463bc1cdb0595304295f2bc51ffef244f05b07f55036a7e5c873bfb"
   },
   "media-manifest.json": {
     "bytes": 4903,
@@ -348,8 +348,8 @@
     "sha256": "615d8ae6795c76cf7093958567587f031013288ac4daf303dff21ae942521b11"
   },
   "public/papers/SkillGEM.pdf": {
-    "bytes": 17309309,
-    "sha256": "2236644d97492e69514197bc339cfd9ec4c3819d14803a93b1e61d22b06d4e7c"
+    "bytes": 17309226,
+    "sha256": "534ba6c9835a3d68731bed2d54f05656116303c6fe5b54037316a97a00475986"
   },
   "public/videos/G1_720p.mp4": {
     "bytes": 19436689,
