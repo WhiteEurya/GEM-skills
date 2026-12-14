@@ -2,7 +2,7 @@
 
 This `gh-pages` branch serves the project page for **SkillGEM: Agent Skill Discovery through Action–Effect Mining – A Case Study on Real-World Robot Garment Manipulation**.
 
-**GEM** stands for **G**eneralizable Skill Discovery through Action–**E**ffect **M**ining.
+From a robot’s attempts to unfold a single T-shirt, SkillGEM discovers **g**eneralizable skills through action–**e**ffect **m**ining.
 
 Jieao Shi<sup>1,\*</sup>, Yudi Lin<sup>2,\*</sup>, Chongkai Gao<sup>1,\*</sup>, Yoonchang Sung<sup>2,†</sup>, Lin Shao<sup>1,†</sup>
 

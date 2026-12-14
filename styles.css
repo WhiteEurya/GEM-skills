@@ -20,9 +20,9 @@
 .logo-letter{display:inline-block;color:var(--ink)}
 .paper-title{display:block;font-size:34px;font-weight:800;line-height:1.19;letter-spacing:-.038em;text-wrap:balance}
 .hero-meta{display:grid;gap:18px;margin-top:22px}
-.gem-meaning{font-size:clamp(14px,1.2vw,16px);font-weight:550;line-height:1.5;color:#344c59;text-wrap:balance}
-.gem-meaning strong,.gem-meaning b{color:#006d76;font-weight:800}
-.gem-meaning span{white-space:nowrap}
+.hero-summary{font-size:clamp(14px,1.2vw,16px);font-weight:550;line-height:1.5;color:#344c59;text-wrap:balance}
+.hero-summary b{color:#006d76;font-weight:800;font-variant-caps:small-caps}
+.hero-summary span{white-space:nowrap}
 .authors{font-size:14px;margin:0;color:var(--muted)}.authors.is-pending{font-style:italic}.affiliations{font-size:13px;margin-top:4px}.authors a{color:var(--teal)}
 .author-entry,.affiliation-entry{display:inline-block;white-space:nowrap}
 .hero-resources{display:flex;justify-content:flex-start;align-items:center;flex-wrap:wrap;gap:8px;margin:0}
