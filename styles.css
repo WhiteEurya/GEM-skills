@@ -162,6 +162,7 @@ html{scrollbar-gutter:stable}
 @media(max-width:700px){.brand [data-gem]{width:24px}}
 
 @media(prefers-reduced-motion:no-preference){
+  .gem-pending :is(.site-header,.hero-heading){visibility:hidden}
   .gem-arrival{
     --name-start:900ms;
     --letter-step:70ms;

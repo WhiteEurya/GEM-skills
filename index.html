@@ -26,7 +26,7 @@
   <meta name="citation_pdf_url" content="https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.pdf">
   <title>SkillGEM: Agent Skill Discovery through Action–Effect Mining – A Case Study on Real-World Robot Garment Manipulation</title>
   <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=bbff8b3ccbc1">
+  <link rel="stylesheet" href="styles.css?v=c0ebb9ed22f1">
   <link rel="stylesheet" href="framework-evidence.css?v=0af858be5c38">
   <link rel="stylesheet" href="method-modules.css?v=fa4fe154459a">
   <script src="config.js?v=86d5c23a5ae4" defer></script>
@@ -1712,6 +1712,16 @@
 </g><g data-connector="skill-output"><path fill="none" stroke-width="10" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(1.959229%, 58.81958%, 41.178894%)" stroke-opacity="1" stroke-miterlimit="4" d="M 1522.998553 748.001311 L 1537.998739 748.001311 " transform="matrix(0.748949, 0, 0, 0.748949, 1.050955, 0)" />
 <path fill-rule="nonzero" fill="rgb(1.959229%, 58.81958%, 41.178894%)" fill-opacity="1" stroke-width="2" stroke-linecap="butt" stroke-linejoin="round" stroke="rgb(1.959229%, 58.81958%, 41.178894%)" stroke-opacity="1" stroke-miterlimit="4" d="M 1559.00213 748.001311 L 1537.002552 763.997685 L 1537.002552 731.999721 Z M 1559.00213 748.001311 " transform="matrix(0.748949, 0, 0, 0.748949, 1.050955, 0)" />
 </g></svg></template>
+  <script>
+    // A streamed response can paint the heading before the script below it runs.
+    if (['', '#top'].includes(location.hash) && !window.scrollY &&
+        performance.getEntriesByType('navigation')[0]?.type !== 'back_forward' &&
+        matchMedia('(prefers-reduced-motion: no-preference)').matches) {
+      document.documentElement.classList.add('gem-pending');
+      // If the next chunk stalls, show the page and skip the animation.
+      setTimeout(() => document.documentElement.classList.remove('gem-pending'), 500);
+    }
+  </script>
   <a class="skip-link" href="#main">Skip to content</a>
   <header class="site-header">
     <div class="header-inner">
@@ -1758,10 +1768,10 @@
         // The gem appears in place before the wordmark and paper details follow.
         (() => {
           const root = document.documentElement;
+          if (!root.classList.contains('gem-pending')) return;
+          root.classList.remove('gem-pending');
           const motion = matchMedia('(prefers-reduced-motion: no-preference)');
-          if (!['', '#top'].includes(location.hash) || window.scrollY ||
-              performance.getEntriesByType('navigation')[0]?.type === 'back_forward' ||
-              !motion.matches) return;
+          if (window.scrollY || !motion.matches) return;
 
           const heading = document.getElementById('paper-title');
           const word = heading.querySelector('.paper-acronym');
