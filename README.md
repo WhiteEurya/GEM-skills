@@ -1,8 +1,8 @@
 <div align="center">
 
-# RoboGEM
+# SkillGEM
 
-### Generalizable Skill Discovery for Robotic Cloth Manipulation Agents through Action–Effect Mining
+### Agent Skill Discovery through Action–Effect Mining<br>– A Case Study on Real-World Robot Garment Manipulation
 
 Jieao Shi<sup>1,\*</sup> · Yudi Lin<sup>2,\*</sup> · Chongkai Gao<sup>1,\*</sup> · Yoonchang Sung<sup>2,†</sup> · Lin Shao<sup>1,†</sup>
 
@@ -10,9 +10,9 @@ Jieao Shi<sup>1,\*</sup> · Yudi Lin<sup>2,\*</sup> · Chongkai Gao<sup>1,\*</su
 
 <sup>\*</sup>Equal contribution · <sup>†</sup>Corresponding author
 
-[![Project Page](https://img.shields.io/badge/Project-Page-4c1d95?style=for-the-badge)](https://whiteeurya.github.io/GEM/)
-[![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b?style=for-the-badge)](https://whiteeurya.github.io/GEM/public/papers/RoboGEM.pdf)
-[![Video](https://img.shields.io/badge/Video-Watch-0f766e?style=for-the-badge)](https://whiteeurya.github.io/GEM/)
+[![Project Page](https://img.shields.io/badge/Project-Page-4c1d95?style=for-the-badge)](https://whiteeurya.github.io/SkillGEM/)
+[![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b?style=for-the-badge)](https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.pdf)
+[![Video](https://img.shields.io/badge/Video-Watch-0f766e?style=for-the-badge)](https://whiteeurya.github.io/SkillGEM/#demo)
 
 <img src="assets/teaser.webp" width="560" alt="A surprising interaction becomes a skill, and the skill transfers to unseen garments">
 
@@ -20,9 +20,9 @@ Jieao Shi<sup>1,\*</sup> · Yudi Lin<sup>2,\*</sup> · Chongkai Gao<sup>1,\*</su
 
 ## Overview
 
-Vision-language agents reach strong zero-shot performance on semantically grounded manipulation, but struggle with real-world garment unfolding, where self-occlusion and deformable dynamics make the effect of an action hard to predict. **RoboGEM** discovers reusable manipulation skills from an agent's own zero-shot unfolding experience. It finds interactions whose observed outcome differs from the intention the agent recorded before acting, keeps those that resolve configurations where the agent repeatedly gets stuck, and consolidates them into observation-conditioned `SKILL.md` files.
+Vision-language agents reach strong zero-shot performance on semantically grounded manipulation, but struggle with real-world garment unfolding, where self-occlusion and deformable dynamics make the effect of an action hard to predict. **SkillGEM** discovers reusable manipulation skills from an agent's own zero-shot unfolding experience. It finds interactions whose observed outcome differs from the intention the agent recorded before acting, keeps those that resolve configurations where the agent repeatedly gets stuck, and consolidates them into observation-conditioned `SKILL.md` files.
 
-With the skill library acquired on a single source T-shirt and then frozen, RoboGEM reaches **93.3%** unfolding success on seven unseen T-shirts, compared with **52.4%** for the zero-shot base agent.
+With the skill library acquired on a single source T-shirt and then frozen, SkillGEM reaches **93.3%** unfolding success on seven unseen T-shirts, compared with **52.4%** for the zero-shot base agent.
 
 This repository releases the prompts and the discovered skills. It contains no robot code.
 
@@ -33,12 +33,12 @@ Seven unseen T-shirts (G1–G7) of different sizes, colours and fabrics; 10 auto
 | Method | Automatic reset | Manual reset | Overall |
 | :-- | :--: | :--: | :--: |
 | Zero-shot base agent | 45/70 (64.3%) | 10/35 (28.6%) | 55/105 (52.4%) |
-| **RoboGEM** | **68/70 (97.1%)** | **30/35 (85.7%)** | **98/105 (93.3%)** |
+| **SkillGEM** | **68/70 (97.1%)** | **30/35 (85.7%)** | **98/105 (93.3%)** |
 
 ## Method
 
 <p align="center">
-  <img src="assets/method_overview.webp" width="100%" alt="RoboGEM framework: autonomous exploration, failure library, surprising interactions, verify and filter, skill consolidation">
+  <img src="assets/method_overview.webp" width="100%" alt="SkillGEM framework: autonomous exploration, failure library, surprising interactions, verify and filter, skill consolidation">
 </p>
 
 1. **Autonomous exploration.** The base agent unfolds the source garment, proposes ranked candidate actions and records the intended effect of each action before executing it.
@@ -46,6 +46,8 @@ Seven unseen T-shirts (G1–G7) of different sizes, colours and fabrics; 10 auto
 3. **Surprising interactions.** Effects that the recorded intention did not anticipate are mined from the interaction history.
 4. **Verify and filter.** An effect is kept only if producing it on purpose would resolve a class in the failure library.
 5. **Skill consolidation.** Kept effects are written as skills with the sections *When to use*, *How to act*, *When to stop* and *Evidence*, in terms of garment structures visible in any observation.
+
+The [project website source](https://github.com/WhiteEurya/SkillGEM/tree/gh-pages) is on the `gh-pages` branch.
 
 ## Repository Structure
 
@@ -124,8 +126,8 @@ Each SKILL.md has the sections *When to use*, *How to act*, *When to stop* and *
 ## Citation
 
 ```bibtex
-@article{shi2026robogem,
-  title  = {RoboGEM: Generalizable Skill Discovery for Robotic Cloth Manipulation Agents through Action--Effect Mining},
+@article{shi2026skillgem,
+  title  = {{SkillGEM}: Agent Skill Discovery through Action--Effect Mining -- A Case Study on Real-World Robot Garment Manipulation},
   author = {Shi, Jieao and Lin, Yudi and Gao, Chongkai and Sung, Yoonchang and Shao, Lin},
   year   = {2026}
 }
