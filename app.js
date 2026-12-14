@@ -485,12 +485,13 @@
   // All cues share one clock. Changing the configured duration scales them together.
   const OPENING_MS = 4750;
   const openingDuration = Math.max(4000, Number(openingCfg.duration) || OPENING_MS);
-  const FLIGHT_START = 2180, LANDING = 3160;
-  // One full swing, then one short, lighter tap.
+  // Let the first strike rebound fully before winding up for the lighter tap.
   const OPENING_HITS = [
-    { at: 750, up: 400, swing: 150, back: 150, peak: 42, low: -3, amp: 1 },
-    { at: 1150, up: 150, swing: 100, back: 150, peak: 30, low: 6, amp: .55 },
+    { at: 820, up: 400, swing: 220, back: 240, peak: 42, low: -3, amp: 1 },
+    { at: 1570, up: 330, swing: 180, back: 200, peak: 30, low: 6, amp: .55 },
   ];
+  // Time the reveal from the second impact so the flight keeps its own pace.
+  const FLIGHT_START = 1030, LANDING = FLIGHT_START + 980;
   const openingScene = $('#gem-mining-scene');
   const openingToggle = $('#opening-toggle');
   const openingReplay = $('#intro-replay');
@@ -552,23 +553,25 @@
   }
   function renderOpening() {
     const elapsed = openingElapsed / openingDuration;
-    const t = elapsed * OPENING_MS;
+    const t = openingElapsed * (OPENING_MS / openingDuration);
+    const sinceFirst = t - OPENING_HITS[0].at;
+    const sinceSecond = t - OPENING_HITS[1].at;
     opening.dataset.elapsed = String(Math.round(openingElapsed));
-    const phase = t<930 ? 0 : t<1700 ? 1 : t<2400 ? 2 : 3;
+    const phase = sinceFirst<180 ? 0 : sinceSecond<550 ? 1 : sinceSecond<1250 ? 2 : 3;
     if (phase !== openingPhase) {
       openingPhase = phase; opening.dataset.phase = String(phase);
       openingNodes.phase.textContent = openingCfg.phases[phase];
       openingNodes.status.textContent = openingCfg.phases[phase];
     }
-    const split = easeOut(progress(t,1230,1840));
+    const split = easeOut(progress(sinceSecond,80,690));
     orePieces.forEach((node,i) => {
       const [dx,dy] = pieceOffsets[i];
       node.setAttribute('transform',`translate(${dx*split} ${dy*split+split*split*15}) rotate(${(i%2?-1:1)*split*10} 375 180)`);
-      node.style.opacity = String(1-progress(t,1400,1930));
+      node.style.opacity = String(1-progress(sinceSecond,250,780));
     });
-    openingNodes.veins.style.opacity = String(progress(t,750,800)*(1-progress(t,1180,1480)));
+    openingNodes.veins.style.opacity = String(progress(sinceFirst,0,50)*(1-progress(sinceSecond,30,330)));
     openingNodes.veinPaths.forEach((node,i) => {
-      node.style.strokeDasharray = '250'; node.style.strokeDashoffset = String(250*(1-progress(t,750+i*80,900+i*90)));
+      node.style.strokeDasharray = '250'; node.style.strokeDashoffset = String(250*(1-progress(sinceFirst,i*120,220+i*130)));
     });
     let angle = 18, impact = 0;
     for (const hit of OPENING_HITS) {
@@ -578,7 +581,7 @@
       else if (d>=0 && d<hit.back) angle=mix(hit.low,18,easeOut(d/hit.back));
       if (d>=0 && d<200) impact=Math.max(impact,hit.amp*(1-d/200));
     }
-    const toolExit=easeInOut(progress(t,1260,1540));
+    const toolExit=easeInOut(progress(sinceSecond,110,390));
     openingNodes.pick.setAttribute('transform',`translate(${toolExit*55} ${-toolExit*55}) rotate(${angle+toolExit*20} 574 155)`);
     openingNodes.pick.style.opacity=String(1-toolExit); openingNodes.impact.style.opacity=String(impact);
     openingChips.forEach((chip,i) => {
@@ -587,33 +590,34 @@
       chip.style.opacity=String(t>=hit && flight<1 ? (1-flight)*.95 : 0);
     });
     // Match position and velocity at the crest and at the handoff to the flying gem.
-    const rise = easeInOut(progress(t,1350,1750));
-    const settle = easeInOut(progress(t,1750,FLIGHT_START));
-    const gemY = t < 1750 ? mix(200,84,rise) : mix(84,140,settle);
-    const pop = easeInOut(progress(t,1350,2000));
-    const gemScale = mix(.55,1,easeInOut(progress(t,1350,1850)));
+    const rise = easeInOut(progress(sinceSecond,200,600));
+    const settle = easeInOut(progress(sinceSecond,600,FLIGHT_START));
+    const gemY = sinceSecond < 600 ? mix(200,84,rise) : mix(84,140,settle);
+    const pop = easeInOut(progress(sinceSecond,200,850));
+    const gemScale = mix(.55,1,easeInOut(progress(sinceSecond,200,700)));
     openingGem.setAttribute('transform',`translate(380 ${gemY}) scale(${gemScale}) rotate(${-9*Math.sin(pop*Math.PI)})`);
-    openingGem.style.opacity=String(t<FLIGHT_START ? progress(t,1230,1400) : 0);
-    openingNodes.ground.style.opacity=String(1-progress(t,1400,FLIGHT_START));
-    openingNodes.stage.style.opacity=String(progress(t,0,250)*(1-progress(t,FLIGHT_START,2420)));
-    openingNodes.caption.style.opacity=String(1-progress(t,1920,FLIGHT_START));
-    openingNodes.backdrop.style.opacity=String(1-easeInOut(progress(t,FLIGHT_START,2980)));
+    openingGem.style.opacity=String(sinceSecond<FLIGHT_START ? progress(sinceSecond,80,250) : 0);
+    openingNodes.ground.style.opacity=String(1-progress(sinceSecond,250,FLIGHT_START));
+    openingNodes.stage.style.opacity=String(progress(t,0,250)*(1-progress(sinceSecond,FLIGHT_START,1270)));
+    openingNodes.caption.style.opacity=String(1-progress(sinceSecond,770,FLIGHT_START));
+    openingNodes.backdrop.style.opacity=String(1-easeInOut(progress(sinceSecond,FLIGHT_START,1830)));
     if (openingGeometry) {
       const {x,y,scale,arc,target}=openingGeometry;
-      const travel=easeInOut(progress(t,FLIGHT_START,LANDING));
+      const travel=easeInOut(progress(sinceSecond,FLIGHT_START,LANDING));
       const left=mix(x,target.left,travel);
       const top=mix(y,target.top,travel)-Math.sin(travel*Math.PI)*arc;
       openingFlight.style.transform=`translate3d(${left}px,${top}px,0) scale(${mix(1,scale,travel)})`;
-      openingFlight.style.opacity=String(t>=FLIGHT_START && t<LANDING ? 1 : 0);
+      openingFlight.style.opacity=String(sinceSecond>=FLIGHT_START && sinceSecond<LANDING ? 1 : 0);
     }
-    openingNodes.heroGem.style.opacity=String(t>=LANDING ? 1 : 0);
+    openingNodes.heroGem.style.opacity=String(sinceSecond>=LANDING ? 1 : 0);
+    const sinceLanding = sinceSecond - LANDING;
     openingNodes.letters.forEach((node,i) => {
-      const reveal=easeOut(progress(t,3200+i*90,3650+i*90));
+      const reveal=easeOut(progress(sinceLanding,40+i*90,490+i*90));
       node.style.opacity=String(reveal); node.style.transform=`translateX(${(1-reveal)*-12}px)`;
     });
-    const titleReveal=easeOut(progress(t,3500,4100));
+    const titleReveal=easeOut(progress(sinceLanding,340,940));
     openingNodes.title.style.opacity=String(titleReveal); openingNodes.title.style.transform=`translateY(${(1-titleReveal)*10}px)`;
-    const contentReveal=easeInOut(progress(t,2370,LANDING));
+    const contentReveal=easeInOut(progress(sinceSecond,1220,LANDING));
     revealNodes.forEach(node => { node.style.opacity=String(contentReveal); node.style.transform=`translateY(${(1-contentReveal)*12}px)`; });
     openingNodes.progress.style.transform=`scaleX(${elapsed})`;
   }
