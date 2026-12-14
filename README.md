@@ -4,7 +4,7 @@
 
 ### Agent Skill Discovery through Action–Effect Mining<br>– A Case Study on Real-World Robot Garment Manipulation
 
-From a robot’s attempts to unfold a single T-shirt, SkillGEM discovers **g**eneralizable skills through action–**e**ffect **m**ining.
+From a robot’s attempts to unfold a single T-shirt, SkillGEM discovers **G**eneralizable skills through action–**E**ffect **M**ining.
 
 Jieao Shi<sup>1,\*</sup> · Yudi Lin<sup>2,\*</sup> · Chongkai Gao<sup>1,\*</sup> · Yoonchang Sung<sup>2,†</sup> · Lin Shao<sup>1,†</sup>
 
