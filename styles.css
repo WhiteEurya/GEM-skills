@@ -158,6 +158,9 @@ html[data-motion=off]{scroll-behavior:auto}html[data-motion=off] *,html[data-mot
 html{scrollbar-gutter:stable}
 html[data-opening]{overflow:hidden;scroll-behavior:auto}
 html[data-opening=pending] .site-header,html[data-opening=pending] main,html[data-opening=pending] body>.footer{visibility:hidden}
+/* Let the intro controls release their space before the navigation fades in. */
+html[data-opening] .header-inner{opacity:0}
+html:not([data-opening]) .header-inner{transition:opacity .22s ease}
 .opening{position:fixed;inset:0;z-index:40;isolation:isolate;overflow:hidden;overscroll-behavior:contain}
 .opening[hidden]{display:none}
 .opening-backdrop{position:absolute;inset:0;background:#fff;z-index:-1}

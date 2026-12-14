@@ -26,7 +26,7 @@
   <meta name="citation_pdf_url" content="https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.pdf">
   <title>SkillGEM: Agent Skill Discovery through Action–Effect Mining – A Case Study on Real-World Robot Garment Manipulation</title>
   <link rel="icon" href="public/favicon.svg" type="image/svg+xml">
-  <link rel="stylesheet" href="styles.css?v=0a68a02b2a73">
+  <link rel="stylesheet" href="styles.css?v=a7e419db56b8">
   <link rel="stylesheet" href="framework-evidence.css?v=0af858be5c38">
   <link rel="stylesheet" href="method-modules.css?v=fa4fe154459a">
   <script>
@@ -37,7 +37,8 @@
       const restored = performance.getEntriesByType('navigation')[0]?.type === 'back_forward';
       let seen = false;
       try { seen = localStorage.getItem('skillgem-opening-seen') === '1'; } catch (error) {}
-      if (seen || !landing || restored || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
+      if (seen && location.hash !== '#opening') return;
+      if (!landing || restored || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
       root.dataset.opening = 'pending';
       window.gemOpeningFallback = setTimeout(() => {
         if (root.dataset.opening === 'pending') delete root.dataset.opening;
@@ -47,7 +48,7 @@
   <script src="config.js?v=86090bcfbecf" defer></script>
   <script src="framework-evidence.js?v=96ea4643d3c0" defer></script>
   <script src="skill-diagrams.js?v=6e709f19ec25" defer></script>
-  <script src="playback-controls.js?v=b7a86ccea02c" defer></script><script src="app.js?v=0768edcc2740" defer></script>
+  <script src="playback-controls.js?v=b7a86ccea02c" defer></script><script src="app.js?v=f0c1289fc4c6" defer></script>
   <script src="method-modules.js?v=3c91dfc61d65" defer></script>
 <link rel="stylesheet" href="playback-controls.css?v=991d52e1d023">
   <script defer src="results-chart.js?v=f79549718136"></script>
