@@ -159,8 +159,8 @@ window.GEM_CONFIG = {
   },
   "media": {
     "hero": {
-      "video": "public/videos/demo.mp4?v=dafd822ebcdb",
-      "poster": "public/images/demo-poster.jpg?v=81251c0913b6",
+      "video": "public/videos/demo.mp4?v=9f26492402c6",
+      "poster": "public/images/demo-poster.jpg?v=e1071fc217f1",
       "autoplay": true
     },
     "method": "public/images/method-overview.webp",
@@ -315,7 +315,7 @@ window.GEM_CONFIG = {
   "copy": {
     "heroChartTitle": "Unseen-garment success",
     "heroChartScope": "on seven unseen T-shirts",
-    "heroCaption": "SkillGEM project demonstration",
+    "heroCaption": "SkillGEM: Agentic Skill Discovery through Action–Effect Mining – A Case Study on Real-World Robot Garment Manipulation",
     "heroDetail": "2 min 22 sec",
     "insight": "SkillGEM turns unexpected action effects into reusable manipulation skills, acquired on one T-shirt and transferred to seven unseen garments.",
     "methodTitle": "From unexpected effects to reusable skills",
