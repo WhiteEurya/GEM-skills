@@ -2,13 +2,13 @@
 
 # SkillGEM
 
-### Agent Skill Discovery through Action–Effect Mining<br>– A Case Study on Real-World Robot Garment Manipulation
+### Agentic Skill Discovery through Action–Effect Mining<br>– A Case Study on Real-World Robot Garment Manipulation
 
 From a robot’s attempts to unfold a single T-shirt, SkillGEM discovers **G**eneralizable skills through action–**E**ffect **M**ining.
 
-Jieao Shi<sup>1,\*</sup> · Yudi Lin<sup>2,\*</sup> · Chongkai Gao<sup>1,\*</sup> · Yoonchang Sung<sup>2,†</sup> · Lin Shao<sup>1,†</sup>
+Jieao Shi<sup>1,3,\*</sup> · Yudi Lin<sup>2,\*</sup> · Chongkai Gao<sup>1,\*</sup> · Yoonchang Sung<sup>2,†</sup> · Lin Shao<sup>1,3,†</sup>
 
-<sup>1</sup>National University of Singapore · <sup>2</sup>Nanyang Technological University
+<sup>1</sup>National University of Singapore · <sup>2</sup>Nanyang Technological University · <sup>3</sup>RoboScience
 
 <sup>\*</sup>Equal contribution · <sup>†</sup>Corresponding authors
 
@@ -129,7 +129,7 @@ Each SKILL.md has the sections *When to use*, *How to act*, *When to stop* and *
 
 ```bibtex
 @misc{shi2026skillgem,
-  title  = {{SkillGEM}: Agent Skill Discovery through Action--Effect Mining -- A Case Study on Real-World Robot Garment Manipulation},
+  title  = {{SkillGEM}: Agentic Skill Discovery through Action--Effect Mining -- A Case Study on Real-World Robot Garment Manipulation},
   author = {Shi, Jieao and Lin, Yudi and Gao, Chongkai and Sung, Yoonchang and Shao, Lin},
   year   = {2026},
   url    = {https://whiteeurya.github.io/SkillGEM/}
