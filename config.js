@@ -159,7 +159,7 @@ window.GEM_CONFIG = {
   },
   "media": {
     "hero": {
-      "video": "public/videos/demo.mp4?v=afb9863cf452",
+      "video": "public/videos/demo.mp4?v=dafd822ebcdb",
       "poster": "public/images/demo-poster.jpg?v=81251c0913b6",
       "autoplay": true
     },

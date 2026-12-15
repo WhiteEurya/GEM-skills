@@ -9,7 +9,7 @@
   },
   "config.js": {
     "bytes": 29360,
-    "sha256": "e8607cb2cf33fa339c52e65fdf16bbbc541843d4b12267023f9f3ad2ab873cea"
+    "sha256": "58c83e3de254016fc98eafc116c2f8671bdfc80a9b3f3baa232f0cfa2056b55e"
   },
   "framework-evidence.css": {
     "bytes": 19351,
@@ -21,7 +21,7 @@
   },
   "index.html": {
     "bytes": 2501885,
-    "sha256": "a9ead38b3d8ac1ce671316c454eefbfe3145bbc7c531db6b8898fdcf2c8c4d51"
+    "sha256": "b6f5c444fb3361882347ad90aa212e7072ff84aa76886631ca8bd5f9343e7c17"
   },
   "media-manifest.json": {
     "bytes": 4903,
@@ -380,8 +380,8 @@
     "sha256": "33274aa0c7b983bb33ddd8ce600959911b576e9151a3bed79f44810d74a27730"
   },
   "public/videos/demo.mp4": {
-    "bytes": 17410434,
-    "sha256": "afb9863cf452629e6ab2231bcd35498a8dc10561d660b45896b7733eb27d5fef"
+    "bytes": 17410444,
+    "sha256": "dafd822ebcdb80c5633fc28b66619512e4a123aec9092eddcb46046fa18bd14e"
   },
   "public/videos/framework/explore-r0059.mp4": {
     "bytes": 568109,
