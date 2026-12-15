@@ -81,8 +81,6 @@ Give a coding agent that can read and write files in this folder the prompt [`pr
 
 Run discovery three times, each in its own copy of the folder, with prompt and data unchanged. A single run can miss a configuration or an effect; three runs give three libraries.
 
-The prompts name no target skill, garment part or pull direction. The only domain fact they give is that the gripper reliably holds only the topmost layer at the grasp point.
-
 ### 3. Merge the libraries
 
 Put the three skill folders under `libraries/1/skills/`, `libraries/2/skills/` and `libraries/3/skills/` next to the same interaction history, and give the agent [`prompts/merge.txt`](prompts/merge.txt). It aligns skills by configuration, grasp point, direction and effect, checks them against the interaction records, and writes the final library to `skills/`.
