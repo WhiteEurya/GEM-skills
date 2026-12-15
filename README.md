@@ -133,3 +133,9 @@ Each SKILL.md has the sections *When to use*, *How to act*, *When to stop* and *
   url    = {https://whiteeurya.github.io/SkillGEM/}
 }
 ```
+
+## License
+
+Copyright © 2026 SkillGEM Authors.
+
+The prompts, skills, and figures in this repository are licensed under the [Creative Commons Attribution 4.0 International License (CC BY 4.0)](https://creativecommons.org/licenses/by/4.0/). See [LICENSE](LICENSE) for the full terms.
