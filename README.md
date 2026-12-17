@@ -13,7 +13,8 @@ Jieao Shi<sup>1,3,\*</sup> · Yudi Lin<sup>2,\*</sup> · Chongkai Gao<sup>1,\*</
 <sup>\*</sup>Equal contribution · <sup>†</sup>Corresponding authors
 
 [![Project Page](https://img.shields.io/badge/Project-Page-4c1d95?style=for-the-badge)](https://whiteeurya.github.io/SkillGEM/)
-[![Paper](https://img.shields.io/badge/Paper-PDF-b31b1b?style=for-the-badge)](https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.pdf)
+[![Paper](https://img.shields.io/badge/Paper-PDF-334155?style=for-the-badge)](https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.pdf)
+[![arXiv:2612.25417](https://img.shields.io/badge/arXiv-2612.25417-b31b1b?style=for-the-badge)](https://arxiv.org/abs/2612.25417)
 [![Video](https://img.shields.io/badge/Video-Watch-0f766e?style=for-the-badge)](https://whiteeurya.github.io/SkillGEM/#demo)
 
 <img src="assets/teaser.webp" width="560" alt="A surprising interaction becomes a skill, and the skill transfers to unseen garments">
@@ -125,12 +126,17 @@ Each SKILL.md has the sections *When to use*, *How to act*, *When to stop* and *
 
 ## Citation
 
+[arXiv:2612.25417](https://arxiv.org/abs/2612.25417) · [Download BibTeX](https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.bib)
+
 ```bibtex
 @misc{shi2026skillgem,
-  title  = {{SkillGEM}: Agentic Skill Discovery through Action--Effect Mining -- A Case Study on Real-World Robot Garment Manipulation},
-  author = {Shi, Jieao and Lin, Yudi and Gao, Chongkai and Sung, Yoonchang and Shao, Lin},
-  year   = {2026},
-  url    = {https://whiteeurya.github.io/SkillGEM/}
+  title         = {{SkillGEM}: Agentic Skill Discovery through Action--Effect Mining -- A Case Study on Real-World Robot Garment Manipulation},
+  author        = {Shi, Jieao and Lin, Yudi and Gao, Chongkai and Sung, Yoonchang and Shao, Lin},
+  year          = {2026},
+  eprint        = {2612.25417},
+  archivePrefix = {arXiv},
+  primaryClass  = {cs.RO},
+  url           = {https://arxiv.org/abs/2612.25417}
 }
 ```
 
