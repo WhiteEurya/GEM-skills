@@ -81,12 +81,17 @@
   });
 
 
-  const resourceLabels = { paper: 'Paper', arxiv: 'arXiv', code: 'Code', supplementary: 'Supplementary' };
+  const resources = [
+    ['paper', 'Paper', 'PDF'],
+    ['arxiv', 'arXiv', $('meta[name="citation_arxiv_id"]')?.content],
+    ['code', 'Code', 'GitHub'],
+    ['supplementary', 'Supplementary']
+  ];
   // Update the existing links in place so a reader tabbing through them keeps focus.
-  for (const [key, label] of Object.entries(resourceLabels)) {
+  for (const [key, label, detail] of resources) {
     const url = cfg.paper.links[key];
     const item = element('a', 'resource-item', label);
-    item.append(element('span', '', url ? 'Open resource ↗' : 'Coming soon'));
+    item.append(element('span', '', url ? `${detail || 'Open resource'} ↗` : 'Coming soon'));
     $('#resource-list').append(item);
     const button = $('#hero-resources [data-resource="' + key + '"]');
     for (const link of [item, button]) {

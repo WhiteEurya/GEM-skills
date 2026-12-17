@@ -9,7 +9,7 @@ Jieao Shi<sup>1,3,\*</sup>, Yudi Lin<sup>2,\*</sup>, Chongkai Gao<sup>1,\*</sup>
 <sup>1</sup>National University of Singapore, <sup>2</sup>Nanyang Technological University, <sup>3</sup>RoboScience. <sup>\*</sup>Equal contribution, <sup>†</sup>Corresponding authors.
 
 - Project page: https://whiteeurya.github.io/SkillGEM/
-- Paper: https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.pdf
+- [Paper (PDF)](https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.pdf) · [arXiv:2612.25417](https://arxiv.org/abs/2612.25417) · [BibTeX](https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.bib)
 - Prompts and skills: https://github.com/WhiteEurya/SkillGEM
 
 ## Contents
@@ -20,6 +20,6 @@ Jieao Shi<sup>1,3,\*</sup>, Yudi Lin<sup>2,\*</sup>, Chongkai Gao<sup>1,\*</sup>
 | `config.js` | page text, results, skill descriptions and media paths |
 | `public/videos/` | overview video, real-robot runs on G1–G7 and skill clips |
 | `public/images/` | figures, posters and garment photos |
-| `public/papers/SkillGEM.pdf` | the paper |
+| `public/papers/SkillGEM.pdf`, `public/papers/SkillGEM.bib` | the paper and its BibTeX citation |
 
 The page is static. Open `index.html` in a browser to view it locally.
