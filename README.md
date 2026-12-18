@@ -126,7 +126,7 @@ Each SKILL.md has the sections *When to use*, *How to act*, *When to stop* and *
 
 ## Citation
 
-[arXiv:2612.25417](https://arxiv.org/abs/2612.25417) · [Download BibTeX](https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.bib)
+[arXiv:2612.25417](https://arxiv.org/abs/2612.25417) · [DOI 10.48550/arXiv.2612.25417](https://doi.org/10.48550/arXiv.2612.25417) · [Download BibTeX](https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.bib)
 
 ```bibtex
 @misc{shi2026skillgem,
@@ -136,6 +136,7 @@ Each SKILL.md has the sections *When to use*, *How to act*, *When to stop* and *
   eprint        = {2612.25417},
   archivePrefix = {arXiv},
   primaryClass  = {cs.RO},
+  doi           = {10.48550/arXiv.2612.25417},
   url           = {https://arxiv.org/abs/2612.25417}
 }
 ```
