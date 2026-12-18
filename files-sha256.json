@@ -1,15 +1,15 @@
 {
   "README.md": {
-    "bytes": 1510,
-    "sha256": "9d499c0bc23550b7f36a2db2ca38ea2baae32d6dc0c3663f6f3e863a83b0504c"
+    "bytes": 1588,
+    "sha256": "20429476eaa326ddf7200f4907dba38e9ade5631462c62e7f5239dc78caa12dd"
   },
   "app.js": {
     "bytes": 49199,
     "sha256": "69bd1eae358939f40c2e4ccaa235837c3c35a4c171c850e639f48b6441969bf1"
   },
   "config.js": {
-    "bytes": 29593,
-    "sha256": "1218dd835e32649b818bedeef6493f619c8091f8090dc2ad2ceb8347f83d7036"
+    "bytes": 29641,
+    "sha256": "fa444b23cabf4cf6f45e9de7e8b7a83d5bcfbc60e4b72b3c25a7c879236e625e"
   },
   "framework-evidence.css": {
     "bytes": 19351,
@@ -20,8 +20,8 @@
     "sha256": "96ea4643d3c03d2e38112bf8aca0f87d72c9e312bb2988104a68366c80526046"
   },
   "index.html": {
-    "bytes": 2502559,
-    "sha256": "eee9440c9e32bdf08466aaecc977216719b8d67304c36ea327fbf9c35b6503cb"
+    "bytes": 2502837,
+    "sha256": "a5e87fbbc220e2533496922dcc27fd60d6668c43ee178baa0a335cbf99d9935a"
   },
   "media-manifest.json": {
     "bytes": 4903,
@@ -348,8 +348,8 @@
     "sha256": "615d8ae6795c76cf7093958567587f031013288ac4daf303dff21ae942521b11"
   },
   "public/papers/SkillGEM.bib": {
-    "bytes": 432,
-    "sha256": "20ffc5e8ddeff0a0a42d748eb8654f28c7d6f92e92d9276248100f59e5e3f507"
+    "bytes": 479,
+    "sha256": "4a443f269b00ab64dd80738a74714d4fcd7f1ef43352090b8c6576d59094ebc7"
   },
   "public/papers/SkillGEM.pdf": {
     "bytes": 17722223,

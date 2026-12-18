@@ -9,7 +9,7 @@ Jieao Shi<sup>1,3,\*</sup>, Yudi Lin<sup>2,\*</sup>, Chongkai Gao<sup>1,\*</sup>
 <sup>1</sup>National University of Singapore, <sup>2</sup>Nanyang Technological University, <sup>3</sup>RoboScience. <sup>\*</sup>Equal contribution, <sup>†</sup>Corresponding authors.
 
 - Project page: https://whiteeurya.github.io/SkillGEM/
-- [Paper (PDF)](https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.pdf) · [arXiv:2612.25417](https://arxiv.org/abs/2612.25417) · [BibTeX](https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.bib)
+- [Paper (PDF)](https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.pdf) · [arXiv:2612.25417](https://arxiv.org/abs/2612.25417) · [DOI 10.48550/arXiv.2612.25417](https://doi.org/10.48550/arXiv.2612.25417) · [BibTeX](https://whiteeurya.github.io/SkillGEM/public/papers/SkillGEM.bib)
 - Prompts and skills: https://github.com/WhiteEurya/SkillGEM
 
 ## Contents
